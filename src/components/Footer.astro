@@ -1,0 +1,12 @@
+---
+import { site } from '../data/site.js';
+import ContactForm from './ContactForm.astro';
+---
+<footer class="ground" id="contact" aria-labelledby="contact-title">
+<div class="wrap ground-copy">
+<h2 id="contact-title">{site.sections.contact.title}</h2>
+<ContactForm />
+<p class="contact-alternative">Prefer email? <a href={`mailto:${site.email}`}>{site.email}</a></p>
+</div>
+<img class="ground-plate" src="/plates/desert.webp" srcset="/plates/desert-900.webp 900w, /plates/desert.webp 1800w" sizes="100vw" width="1800" height="1005" alt="Cracked chess pieces half-buried in coral sand under a cobalt sky." loading="lazy" decoding="async">
+</footer>

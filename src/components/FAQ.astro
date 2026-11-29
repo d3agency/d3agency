@@ -1,0 +1,7 @@
+---
+import { site } from '../data/site.js';
+import FAQList from './FAQList.astro';
+---
+<section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap"><div class="section-heading" data-reveal><h2 id="faq-title">{site.sections.faq.title}</h2></div>
+<FAQList questions={site.faqs} />
+</div></section>

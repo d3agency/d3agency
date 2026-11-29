@@ -1,0 +1,26 @@
+---
+import { site } from '../data/site.js';
+---
+<form class="contact-form" id="contact-form" aria-label="Contact form" aria-describedby="contact-hint">
+  <p class="form-hint" id="contact-hint">{site.sections.contact.hint}</p>
+  <div class="contact-fields">
+    <div class="contact-field">
+      <label for="contact-name">Full name</label>
+      <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="contact-name-error">
+      <p class="field-error" id="contact-name-error"></p>
+    </div>
+    <div class="contact-field">
+      <label for="contact-email">Email address</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required aria-describedby="contact-email-error">
+      <p class="field-error" id="contact-email-error"></p>
+    </div>
+    <div class="contact-field contact-message">
+      <label for="contact-message">Message</label>
+      <textarea id="contact-message" name="message" rows="4" required maxlength="3000" placeholder="What do you want to build or improve?" aria-describedby="contact-message-error"></textarea>
+      <p class="field-error" id="contact-message-error"></p>
+    </div>
+  </div>
+  <div class="form-honeypot" aria-hidden="true"><label for="contact-gotcha">Leave this empty</label><input id="contact-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+  <div class="form-actions"><button class="button" type="submit" disabled>Send message</button><p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p></div>
+  <noscript><p>Please enable JavaScript to use the form, or email me below.</p></noscript>
+</form>

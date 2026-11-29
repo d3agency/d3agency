@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { connectContactForm, submissionContext } from '../contact-form.js';
+import { connectContactForm, submissionContext } from '../src/scripts/contact-form.js';
 
 function fixture() {
   const fields = Object.fromEntries(['name', 'email', 'message', '_gotcha'].map((name) => {

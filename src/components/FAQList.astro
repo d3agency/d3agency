@@ -1,0 +1,6 @@
+---
+const { questions } = Astro.props;
+---
+<dl class="answer-list">
+{questions.map(({ question, answer }) => <div><dt>{question}</dt><dd>{answer}</dd></div>)}
+</dl>

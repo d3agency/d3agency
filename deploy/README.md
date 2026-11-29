@@ -1,8 +1,8 @@
 # Server deployment
 
-The production site is a static Vite build. Caddy serves the build on `127.0.0.1:3001` and proxies `d3tech.agency` to that listener. The existing Caddy system service keeps both listeners running after reboot.
+The production site is an Astro build with prerendered HTML (`output: 'static'`, no adapter), so there is no Node process to run. The build output is `dist/`. Caddy serves the build on `127.0.0.1:3001` and proxies `d3tech.agency` to that listener. The existing Caddy system service keeps both listeners running after reboot.
 
-On the server, with Node.js 22.12+ or 24 installed:
+On the server, with Node.js 22.23.4+ or 24 installed:
 
 ```sh
 git clone https://github.com/d3agency/d3agency.git /srv/d3agency
@@ -36,7 +36,7 @@ npm ci
 npm run build
 ```
 
-Reload Caddy only when its configuration changes.
+Reload Caddy only when its configuration changes. Run `npm run check` after a build to verify `dist/` before it goes live.
 
 ## Search and sharing launch checks
 

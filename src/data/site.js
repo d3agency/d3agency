@@ -13,6 +13,24 @@ export const site = {
     { value: '1', label: 'in-house CRM, D3CRM, that receives every enquiry sent from this site' },
     { value: '1', label: 'developer you work with, from scope to launch' },
   ],
+  projects: [
+    { id: 'elevora', name: 'Elevora Talent Partners', url: 'https://www.elevorapartners.pro/', blurb: 'A website with separate paths for employers and professionals looking for career support.' },
+    { id: 'mankrruuti', name: 'Mankrruuti Design Studio', url: 'https://mankrruuti.com/', blurb: 'A portfolio website for an Ahmedabad studio working across interiors, curtains and made-to-order furniture.' },
+    { id: 'd3crm', name: 'D3CRM', url: 'https://d3crm.tech/', blurb: 'D3 Agency’s in-house CRM for managing website enquiries. The form on this site sends enquiries to D3CRM.' },
+  ],
+  sections: {
+    services: { title: 'How I can help' },
+    work: { title: 'Selected work' },
+    process: { title: 'How a project moves', sub: 'Four moves, from first call to launch. Nothing gets built before we agree the scope.' },
+    pricing: { title: 'What it costs', sub: 'Prices in Indian rupees. Every project gets a written estimate after the scoping call, before work starts.' },
+    about: { title: 'Work directly with Dhruv' },
+    faq: { title: 'Before we start' },
+    contact: { title: 'Tell me about your project', hint: 'Share what you need, your target launch date and any budget range you have in mind.' },
+  },
+  about: [
+    'I\'m Dhruv. D3 Agency is my independent studio for custom websites, web applications, and business automation. I help founders and businesses turn ideas into working digital products.',
+    'You\'ll work directly with me, from shaping the idea to design, development, and launch. Need your website to do more? I can connect enquiry forms, CRM tools, and workflows that reduce repeated admin.',
+  ],
   pricing: [
     { name: 'Small web app MVP', service: 'mvp-development', price: '₹50,000 to ₹1,00,000', minPrice: 50000, maxPrice: 100000, detail: 'For a first release around one core workflow. The final figure depends on your requirements: users, screens and integrations.' },
     { name: 'CRM & automation', service: 'crm-automation', price: 'From ₹1,00,000', minPrice: 100000, detail: 'For connecting your forms, CRM and follow-up. The final figure depends on the tools, workflows and team involved.' },

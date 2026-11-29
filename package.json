@@ -1,24 +1,20 @@
 {
   "name": "d3agency.tech",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "D3 Agency: websites, web apps and business automation for founders and businesses.",
-  "scripts": {
-    "test": "node --test",
-    "dev": "vite --host 0.0.0.0",
-    "build": "npm run generate && vite build",
-    "preview": "vite preview --host 0.0.0.0",
-    "generate": "node scripts/generate-site.mjs",
-    "check:seo": "python3 scripts/verify-site.py",
-    "predev": "npm run generate"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "module",
-  "devDependencies": {
-    "vite": "8.3.4"
+  "engines": {
+    "node": ">=22.23.4"
   },
-  "dependencies": {
-    "@paper-design/shaders": "0.0.81"
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0",
+    "test": "node --test",
+    "check": "python3 scripts/check-dist.py"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "astro": "7.4.13"
   }
 }

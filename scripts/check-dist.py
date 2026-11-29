@@ -1,4 +1,4 @@
-"""Check discovery, metadata and enquiry links in the built site."""
+"""Check discovery, metadata and enquiry links in the built dist/ folder."""
 import json
 import re
 from html import unescape
@@ -123,7 +123,17 @@ assert 'User-agent: *\nAllow: /' in robots and f'Sitemap: {origin}/sitemap.xml' 
 llms = (root / 'llms.txt').read_text()
 assert (root / 'llm.txt').read_text() == llms
 assert all(url in llms for url in locations)
-for bot in ('OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended'):
+bots = ('OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot',
+        'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot')
+for bot in bots:
     assert f'User-agent: {bot}\nAllow: /' in robots, f'{bot} must be allowed'
 assert 'Why is it called D3 Agency?' in llms and 'one-person studio' in llms
+for file in root.rglob('*'):
+    if file.suffix in {'.html', '.txt', '.xml', '.css', '.js'}:
+        assert '@gmail' not in file.read_text(), f'Personal address found in {file}'
+for path, page in pages.items():
+    html = (root / path.lstrip('/') / 'index.html').read_text()
+    assert '<noscript>' in html and 'loading="lazy"' in html and 'width="1800" height="1005"' in html, path
+    assert 'href="/font-5.ttf"' in html and 'href="/font-0.ttf"' in html, f'{path}: font preloads'
+    assert 'theme-color' in html and 'apple-touch-icon' in html, path
 print(f'Verified {len(pages)} built pages, service schema, enquiry paths, sharing metadata and crawl files.')

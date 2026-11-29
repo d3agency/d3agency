@@ -1,12 +1,17 @@
 # D3 Agency
 
-A responsive static website for Dhruv's independent digital studio. Built with HTML, CSS and Vite. Fonts are self-hosted.
+A responsive website for Dhruv's independent digital studio, built with Astro. Every page is prerendered to plain HTML at build time (`output: 'static'`, no adapter and no server process), so crawlers, answer engines and visitors without JavaScript get the full content. Fonts are self-hosted.
 
 ```sh
 npm install
-npm run dev
-npm run build
+npm run dev      # Astro dev server
+npm run build    # writes dist/
+npm run preview  # serves dist/
+npm test         # contact form tests
+npm run check    # verifies dist/ (run after build)
 ```
+
+Node 22.23.4 or newer is required.
 
 Deploy the generated `dist/` directory to any static host. The project enquiry form sends messages to D3CRM and includes a direct email link. Project links open the client sites and D3CRM.
 
@@ -23,10 +28,17 @@ Inputs use native browser editing and autocomplete. Name and message are limited
 - Use d3CRM’s `/api/v1/forms/contact-form-ce9edd40/verify` endpoint for a connection check with the same headers and payload. This checks Live status, key, schema, and origin rules without creating a lead or sending notifications. Run it from the website’s origin to exercise browser CORS. The visitor form always posts to `/submissions`.
 - A genuine message submitted on the website should show success and appear in the d3CRM Inbox. Live test enquiries require approval; none were sent during implementation.
 
+## Structure
+
+- `src/data/site.js` is the single source of truth for copy, services, pricing, FAQs and projects.
+- `src/pages/` holds the homepage, the service page route (`services/[slug]`) and the generated `robots.txt`, `sitemap.xml`, `llms.txt` and `llm.txt` endpoints.
+- `src/layouts/Layout.astro` renders the head metadata, JSON-LD and shared chrome. `src/lib/seo.js` builds the schema graph and the build date used for `dateModified` and sitemap `lastmod`.
+- `src/components/` holds the section components. `src/styles/style.css` is imported once by the layout.
+- `src/scripts/` holds the contact form module and the scroll reveal, bundled by Astro as one small client script.
+- `public/` holds assets served at fixed URLs: fonts, images and the Open Graph PNG.
+
 ## Search metadata and crawler files
 
-`content/site.js` holds the page metadata, service descriptions and buying questions. The canonical origin is `https://d3tech.agency`. `index.html` holds the homepage markup and the enquiry form shared with all service pages.
+The canonical origin is `https://d3tech.agency`. The sitemap, robots file and `llms.txt` (with `llm.txt` as an identical copy) are generated from `src/data/site.js` at build time, so they never drift from the pages. The structured data describes the studio, its services and breadcrumbs, and the FAQ schema mirrors the visible questions. Open Graph and Twitter previews use the checked-in 1200x630 PNG.
 
-`npm run generate` updates the homepage and generates the three service pages and crawler files. Vite builds all four routes as static HTML. The sitemap lists their canonical URLs and the structured data describes the studio, its services and breadcrumbs. The pages present FAQs as visible text. Open Graph and Twitter previews use the checked-in 1200×630 PNG.
-
-Run `npm test`, `npm run build` and `npm run check:seo`. The SEO check verifies that the built routes match the sitemap and checks canonical URLs, structured data, enquiry paths, image dimensions and internal links. See `deploy/README.md` for production and Search Console checks.
+Run `npm test`, `npm run build` and `npm run check`. The check reads `dist/` and verifies canonical URLs, structured data, FAQ mirroring, sitemap lastmod, crawler allowances, the enquiry paths, image dimensions, duplicate IDs and internal links. See `deploy/README.md` for production and Search Console checks.

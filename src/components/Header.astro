@@ -1,0 +1,10 @@
+---
+const { home = false } = Astro.props;
+const prefix = home ? '' : '/';
+---
+<header class="mast">
+<div class="wrap mast-bar">
+<a class="logo" href="/" aria-label="D3 Agency home"><span class="logo-mark">D3</span><span class="logo-word">Agency</span></a>
+<nav aria-label="Main navigation"><a href={`${prefix}#services`}>Services</a><a href={`${prefix}#work`}>Work</a><a href={`${prefix}#process`}>Process</a><a href={`${prefix}#pricing`}>Pricing</a><a href="#contact">Contact</a></nav>
+</div>
+</header>

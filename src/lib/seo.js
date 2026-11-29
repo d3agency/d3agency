@@ -1,0 +1,69 @@
+import { site, servicePath } from '../data/site.js';
+
+export const home = `${site.origin}/`;
+export const ogImage = { url: `${site.origin}/og/home.png`, width: 1200, height: 630, type: 'image/png', alt: 'D3 Agency. Websites, web apps and automation for founders and businesses.' };
+// One date for every page and crawl file in a build.
+export const buildDate = new Date().toISOString().slice(0, 10);
+
+const organizationId = `${home}#organization`;
+const websiteId = `${home}#website`;
+const alternateName = ['D3', 'D3 Tech', 'd3tech', 'D3 Tech Agency'];
+
+export const serviceUrl = service => `${site.origin}${servicePath(service)}`;
+export const planFor = service => site.pricing.find(plan => plan.service === service.slug);
+
+const organization = {
+  '@type': 'Organization', '@id': organizationId, name: site.name, alternateName,
+  description: site.description, slogan: site.slogan, url: home, email: site.email,
+  knowsAbout: ['Website design', 'Web development', 'Web app MVP development', 'CRM integration', 'Lead follow-up automation'],
+  logo: { '@type': 'ImageObject', url: `${site.origin}/logo.png`, width: 512, height: 512 },
+  founder: { '@type': 'Person', name: 'Dhruv' },
+  makesOffer: site.services.map(service => ({ '@type': 'Offer', itemOffered: { '@id': `${serviceUrl(service)}#service` } })),
+};
+
+const website = {
+  '@type': 'WebSite', '@id': websiteId, url: home, name: site.name, alternateName,
+  publisher: { '@id': organizationId }, inLanguage: 'en',
+};
+
+function serviceEntity(service) {
+  const url = serviceUrl(service);
+  const plan = planFor(service);
+  return {
+    '@type': 'Service', '@id': `${url}#service`, name: service.name, description: service.intro,
+    url, provider: { '@id': organizationId }, areaServed: 'Worldwide',
+    ...(plan ? { offers: { '@type': 'Offer', name: plan.name, description: plan.detail, priceCurrency: 'INR', priceSpecification: {
+      '@type': 'PriceSpecification', priceCurrency: 'INR', minPrice: plan.minPrice, ...(plan.maxPrice ? { maxPrice: plan.maxPrice } : {}),
+    } } } : {}),
+  };
+}
+
+const faqPage = (url, questions) => ({
+  '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': `${url}#webpage` },
+  mainEntity: questions.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+});
+
+/** JSON-LD graph for the homepage, or for a service page when `service` is given. */
+export function structuredData(page, service) {
+  const url = service ? serviceUrl(service) : home;
+  const graph = [organization, website, {
+    '@type': 'WebPage', '@id': `${url}#webpage`, url, name: page.title, description: page.description,
+    isPartOf: { '@id': websiteId }, inLanguage: 'en', dateModified: buildDate,
+    about: { '@id': service ? `${url}#service` : organizationId },
+    primaryImageOfPage: { '@type': 'ImageObject', url: ogImage.url },
+    ...(service ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
+  }];
+  if (service) {
+    graph.push(serviceEntity(service), {
+      '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+        { '@type': 'ListItem', position: 2, name: service.name, item: url },
+      ],
+    });
+  } else {
+    graph.push(...site.services.map(serviceEntity));
+  }
+  graph.push(faqPage(url, page.faqs));
+  // "<" is escaped so no string in the data can close the script tag.
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
+}
