@@ -5,12 +5,14 @@ const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').repl
 const home = `${site.origin}/`;
 const image = `${site.origin}/og/home.png`;
 const imageAlt = 'D3 Agency. Websites, web apps and automation for founders and businesses.';
+const today = new Date().toISOString().slice(0, 10);
 const organizationId = `${home}#organization`;
 const websiteId = `${home}#website`;
 const alternateName = ['D3', 'D3 Tech', 'd3tech', 'D3 Tech Agency'];
 const organization = {
   '@type': 'Organization', '@id': organizationId, name: site.name, alternateName,
-  description: site.description, url: home, email: site.email,
+  description: site.description, slogan: site.slogan, url: home, email: site.email,
+  knowsAbout: ['Website design', 'Web development', 'Web app MVP development', 'CRM integration', 'Lead follow-up automation'],
   logo: { '@type': 'ImageObject', url: `${site.origin}/logo.png`, width: 512, height: 512 },
   founder: { '@type': 'Person', name: 'Dhruv' },
   makesOffer: site.services.map(service => ({
@@ -29,11 +31,18 @@ const serviceEntity = service => {
   };
 };
 
+const faqPage = (url, questions) => ({
+  '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': `${url}#webpage` },
+  mainEntity: questions.map(({ question, answer }) => ({
+    '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+});
+
 function metadata(page, service) {
   const url = service ? `${site.origin}${servicePath(service)}` : home;
   const graph = [organization, website, {
     '@type': 'WebPage', '@id': `${url}#webpage`, url, name: page.title, description: page.description,
-    isPartOf: { '@id': websiteId }, inLanguage: 'en',
+    isPartOf: { '@id': websiteId }, inLanguage: 'en', dateModified: today,
     about: { '@id': service ? `${url}#service` : organizationId },
     primaryImageOfPage: { '@type': 'ImageObject', url: image },
     ...(service ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
@@ -48,6 +57,7 @@ function metadata(page, service) {
   } else {
     graph.push(...site.services.map(serviceEntity));
   }
+  graph.push(faqPage(url, page.faqs));
   return `<title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -81,19 +91,44 @@ const serviceLink = service => `<a class="text-link" href="${servicePath(service
 const services = `<div class="service-list">
 ${site.services.map(service => `<article class="service" data-reveal><h3>${serviceLink(service)}</h3><p>${esc(service.description)}</p></article>`).join('\n')}
 </div>`;
+const board = `<div class="board" aria-hidden="true">${[8, 7, 6, 5, 4, 3, 2, 1].map(rank =>
+  [...'abcdefgh'].map((file, index) => `<span class="${(rank + index) % 2 ? 'sq dark' : 'sq'}${file === 'd' && rank === 3 ? ' d3' : ''}"></span>`).join('')).join('')}</div>`;
+const hero = `<section class="hero" aria-labelledby="hero-title">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">${esc(site.name)} · ${esc(site.slogan)}</p>
+<h1 id="hero-title">${esc(site.headline)}</h1>
+<p class="lede">${esc(site.definition)}</p>
+<div class="hero-actions"><a class="button" href="#contact">Discuss your project</a><a class="text-link" href="#work">See recent work</a></div>
+</div>
+<figure class="move" id="why-d3">
+${board}
+<figcaption><strong>Why “D3”?</strong> ${esc(site.nameStory)}</figcaption>
+</figure>
+</div>
+<ul class="proof wrap" aria-label="D3 Agency in numbers">
+${site.proof.map(({ value, label }) => `<li><span class="proof-value">${esc(value)}</span> ${esc(label)}</li>`).join('\n')}
+</ul>
+</section>`;
+const process = `<ol class="process">
+${site.process.map(({ name, detail }, index) => `<li data-reveal><span class="num">0${index + 1}</span><h3>${esc(name)}</h3><p>${esc(detail)}</p></li>`).join('\n')}
+</ol>`;
 const faq = questions => `<dl class="answer-list">
 ${questions.map(({ question, answer }) => `<div><dt>${esc(question)}</dt><dd>${esc(answer)}</dd></div>`).join('\n')}
 </dl>`;
 
 let source = readFileSync('index.html', 'utf8');
 source = fill(source, 'seo', metadata(site));
+source = fill(source, 'hero', hero);
 source = fill(source, 'services', services);
+source = fill(source, 'process', process);
 source = fill(source, 'faq', faq(site.faqs));
 writeFileSync('index.html', source);
 
 const header = source.slice(0, source.indexOf('<main id="main">'))
   .replace('href="#services"', 'href="/#services"')
-  .replace('href="#work"', 'href="/#work"');
+  .replace('href="#work"', 'href="/#work"')
+  .replace('href="#process"', 'href="/#process"');
 const footer = source.slice(source.indexOf('<footer class="ground"'));
 for (const service of site.services) {
   const path = servicePath(service).slice(1);
@@ -108,20 +143,20 @@ for (const service of site.services) {
 </div>
 </section>
 <section class="section"><div class="wrap">
-<h2>What we can build</h2>
+<h2>What’s included when D3 Agency builds ${esc(service.topic)}?</h2>
 <p class="service-note">${esc(service.when)}</p>
 <ul class="scope-list">
 ${service.deliverables.map(item => `<li>${esc(item)}</li>`).join('\n')}
 </ul>
 </div></section>
 <section class="section"><div class="wrap">
-<h2>Related work</h2>
+<h2>Where has D3 Agency done this before?</h2>
 <dl class="answer-list">
 ${service.work.map(project => `<div><dt><a class="text-link" href="/#${project.id}">${esc(project.name)}</a></dt><dd>${esc(project.detail)}</dd></div>`).join('\n')}
 </dl>
 </div></section>
 <section class="section"><div class="wrap">
-<h2>Common questions</h2>
+<h2>Questions about ${esc(service.topic)}</h2>
 ${faq(service.faqs)}
 </div></section>
 <section class="section"><div class="wrap">
@@ -134,17 +169,42 @@ ${footer}`);
 
 writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['/', ...site.services.map(servicePath)].map(path => `  <url><loc>${site.origin}${path}</loc></url>`).join('\n')}
+${['/', ...site.services.map(servicePath)].map(path => `  <url><loc>${site.origin}${path}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
-writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`);
-const llms = `# D3 Agency
+const answerBots = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
+writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\n# Search and answer engines are welcome to read and cite this site.\n${answerBots.map(bot => `User-agent: ${bot}\nAllow: /\n`).join('\n')}\nSitemap: ${site.origin}/sitemap.xml\n`);
+const qa = questions => questions.map(({ question, answer }) => `### ${question}\n\n${answer}`).join('\n\n');
+const llms = `# ${site.name}
 
-> ${site.description}
+> ${site.definition}
 
-- [Homepage](${home}): About the studio, selected work and common questions.
-${site.services.map(service => `- [${service.name}](${site.origin}${servicePath(service)}): ${service.description}`).join('\n')}
-- [Project enquiries](${home}#contact): Contact Dhruv about a project.
+${site.slogan} ${site.nameStory}
+
+Website: ${home}
+Contact: ${site.email} or the enquiry form at ${home}#contact
+Founder: Dhruv, who designs and develops every project.
+Alternate names: D3, D3 Tech, d3tech.
+
+## Services
+
+${site.services.map(service => `- [${service.name}](${site.origin}${servicePath(service)}): ${service.intro}`).join('\n')}
+
+## Work
+
+${[...new Map(site.services.flatMap(service => service.work).map(project => [project.id, project])).values()].map(project => `- ${project.name}: ${project.detail}`).join('\n')}
+
+## How a project works
+
+${site.process.map(({ name, detail }, index) => `${index + 1}. ${name}: ${detail}`).join('\n')}
+
+## Questions
+
+${qa(site.faqs)}
+
+${site.services.map(service => `## ${service.name}\n\n${qa(service.faqs)}`).join('\n\n')}
+
+Last updated: ${today}
 `;
 writeFileSync('public/llms.txt', llms);
 writeFileSync('public/llm.txt', llms);

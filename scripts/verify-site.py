@@ -1,5 +1,7 @@
 """Check discovery, metadata and enquiry links in the built site."""
 import json
+import re
+from html import unescape
 import struct
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -81,6 +83,11 @@ for path, page in pages.items():
         breadcrumbs = next(item for item in graph if item['@type'] == 'BreadcrumbList')
         assert [item['item'] for item in breadcrumbs['itemListElement']] == [origin + '/', url]
 
+    faq = next(item for item in graph if item['@type'] == 'FAQPage')
+    visible = [unescape(q) for q in re.findall(r'<dt>([^<]*)</dt>', (root / path.lstrip('/') / 'index.html').read_text())]
+    assert [item['name'] for item in faq['mainEntity']] == visible, (path, 'FAQPage must mirror visible questions')
+    assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', webpage['dateModified']), path
+
     links = {attrs.get('href') for tag, attrs in page.tags if tag == 'a'}
     assert '#contact' in links and 'contact-form' in page.ids, path
     assert 'mailto:dhruvdabhi101@gmail.com' in links, path
@@ -107,6 +114,7 @@ xml = ET.parse(root / 'sitemap.xml')
 ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 locations = [node.text for node in xml.findall('s:url/s:loc', ns)]
 assert sorted(locations) == sorted(origin + path for path in paths)
+assert len(xml.findall('s:url/s:lastmod', ns)) == len(locations), 'every sitemap URL needs lastmod'
 assert {file.parent.relative_to(root).as_posix() for file in root.rglob('index.html')} == {
     path.strip('/') or '.' for path in paths
 }
@@ -115,4 +123,7 @@ assert 'User-agent: *\nAllow: /' in robots and f'Sitemap: {origin}/sitemap.xml' 
 llms = (root / 'llms.txt').read_text()
 assert (root / 'llm.txt').read_text() == llms
 assert all(url in llms for url in locations)
+for bot in ('OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended'):
+    assert f'User-agent: {bot}\nAllow: /' in robots, f'{bot} must be allowed'
+assert 'Why is it called D3 Agency?' in llms and 'one-person studio' in llms
 print(f'Verified {len(pages)} built pages, service schema, enquiry paths, sharing metadata and crawl files.')

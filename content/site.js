@@ -2,11 +2,27 @@ export const site = {
   origin: 'https://d3tech.agency',
   name: 'D3 Agency',
   email: 'dhruvdabhi101@gmail.com',
-  title: 'Web Design, MVPs & CRM Automation | D3 Agency',
-  description: 'D3 Agency designs and builds custom websites, web app MVPs and CRM workflows for founders and service businesses. Work directly with Dhruv from scope to launch.',
+  title: 'D3 Agency: Websites, Web Apps & CRM Automation for Founders',
+  description: 'D3 Agency is Dhruv’s one-person studio. It builds websites that win enquiries, web app MVPs and CRM automation for founders and service businesses.',
+  slogan: 'Your next move, built.',
+  headline: 'Websites that win enquiries, wired to your CRM.',
+  definition: 'D3 Agency is Dhruv’s one-person studio for founders and service businesses. I design and build websites, web app MVPs and the CRM automation behind them, from the first call to launch.',
+  nameStory: 'In chess, d3 is a quiet opening move. It commits to nothing flashy and opens a line for every piece that follows. D3 Agency builds the same way: the smallest version that works, live quickly, then the next move.',
+  proof: [
+    { value: '2', label: 'client websites live: Elevora and Mankrruuti' },
+    { value: '1', label: 'in-house CRM, D3CRM, that receives every enquiry sent from this site' },
+    { value: '1', label: 'developer you work with, from scope to launch' },
+  ],
+  process: [
+    { name: 'Opening', detail: 'A call about what you want to build, who it is for and what a visitor or user should do first.' },
+    { name: 'Plan', detail: 'An agreed scope and estimate for the first release, before any work starts.' },
+    { name: 'Build', detail: 'Design and development with check-ins, so you see the work as it takes shape.' },
+    { name: 'Next move', detail: 'Launch, then decide together what is worth building next based on real use.' },
+  ],
   services: [
     {
       slug: 'website-design',
+      topic: 'a custom website',
       name: 'Website design & development',
       title: 'Custom Website Design for Service Businesses | D3 Agency',
       heading: 'Custom websites for service businesses',
@@ -30,6 +46,7 @@ export const site = {
     },
     {
       slug: 'mvp-development',
+      topic: 'a web app MVP',
       name: 'Web apps & MVP development',
       title: 'Web App & MVP Development for Founders | D3 Agency',
       heading: 'Web app and MVP development for founders',
@@ -52,6 +69,7 @@ export const site = {
     },
     {
       slug: 'crm-automation',
+      topic: 'CRM automation',
       name: 'CRM & workflow automation',
       title: 'CRM Integration & Lead Follow-Up Automation | D3 Agency',
       heading: 'CRM integration and lead follow-up automation',
@@ -74,6 +92,7 @@ export const site = {
     },
   ],
   faqs: [
+    { question: 'Why is it called D3 Agency?', answer: 'd3 is a square on a chessboard. Moving a pawn to d3 is a quiet, solid opening that keeps options open for later. D3 Agency works the same way. It ships the smallest version of a website or web app that works, then builds the next move on real feedback.' },
     { question: 'What does D3 Agency do?', answer: 'D3 Agency is an independent studio run by Dhruv. It designs and builds custom websites, develops web app MVPs, and connects website enquiries to CRMs and follow-up workflows.' },
     { question: 'Who does D3 Agency work with?', answer: 'D3 Agency works with founders launching a first web app and service businesses that need a new website, a redesign or a better way to handle enquiries.' },
     { question: 'How does a project work?', answer: 'We start by talking through what you want to build and agreeing the scope. Dhruv designs and develops the project with check-ins along the way, then helps you launch it.' },
