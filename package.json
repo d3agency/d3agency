@@ -8,7 +8,8 @@
     "build": "npm run generate && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "generate": "node scripts/generate-site.mjs",
-    "check:seo": "python3 scripts/verify-site.py"
+    "check:seo": "python3 scripts/verify-site.py",
+    "predev": "npm run generate"
   },
   "keywords": [],
   "author": "",
