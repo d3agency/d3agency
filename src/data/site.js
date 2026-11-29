@@ -2,16 +2,16 @@ export const site = {
   origin: 'https://d3tech.agency',
   name: 'D3 Agency',
   email: 'contact@d3tech.agency',
-  title: 'D3 Agency: Websites, Web Apps & CRM Automation for Founders',
-  description: 'D3 Agency is Dhruv’s one-person studio. It builds websites that win enquiries, web app MVPs and CRM automation for founders and service businesses.',
+  title: 'D3 Agency: Websites, Web Apps & Business Systems',
+  description: 'D3 Agency is a studio that builds websites, web app MVPs and the systems behind them for founders and service businesses.',
   slogan: 'Your next move, built.',
-  headline: 'Websites that win enquiries, wired to your CRM.',
-  definition: 'D3 Agency is Dhruv’s one-person studio for founders and service businesses. I design and build websites, web app MVPs and the CRM automation behind them, from the first call to launch.',
+  headline: 'We build what your business runs on.',
+  definition: 'D3 Agency is a studio for founders and service businesses. We design and build websites, web app MVPs and the systems behind them, including CRM and automation, from the first call to launch.',
   nameStory: 'In chess, d3 is a quiet opening move. It commits to nothing flashy and opens a line for every piece that follows. D3 Agency builds the same way: the smallest version that works, live quickly, then the next move.',
   proof: [
     { value: '2', label: 'client websites live: Elevora and Mankrruuti' },
     { value: '1', label: 'in-house CRM, D3CRM, that receives every enquiry sent from this site' },
-    { value: '1', label: 'developer you work with, from scope to launch' },
+    { value: '4', label: 'stages from first call to launch, all run by one team' },
   ],
   projects: [
     { id: 'elevora', name: 'Elevora Talent Partners', url: 'https://www.elevorapartners.pro/', blurb: 'A website with separate paths for employers and professionals looking for career support.' },
@@ -19,18 +19,13 @@ export const site = {
     { id: 'd3crm', name: 'D3CRM', url: 'https://d3crm.tech/', blurb: 'D3 Agency’s in-house CRM for managing website enquiries. The form on this site sends enquiries to D3CRM.' },
   ],
   sections: {
-    services: { title: 'How I can help' },
+    services: { title: 'How we can help' },
     work: { title: 'Selected work' },
     process: { title: 'How a project moves', sub: 'Four moves, from first call to launch. Nothing gets built before we agree the scope.' },
     pricing: { title: 'What it costs', sub: 'Prices in Indian rupees. Every project gets a written estimate after the scoping call, before work starts.' },
-    about: { title: 'Work directly with Dhruv' },
     faq: { title: 'Before we start' },
-    contact: { title: 'Tell me about your project', hint: 'Share what you need, your target launch date and any budget range you have in mind.' },
+    contact: { title: 'Tell us about your project', hint: 'Share what you need, your target launch date and any budget range you have in mind.' },
   },
-  about: [
-    'I\'m Dhruv. D3 Agency is my independent studio for custom websites, web applications, and business automation. I help founders and businesses turn ideas into working digital products.',
-    'You\'ll work directly with me, from shaping the idea to design, development, and launch. Need your website to do more? I can connect enquiry forms, CRM tools, and workflows that reduce repeated admin.',
-  ],
   pricing: [
     { name: 'Small web app MVP', service: 'mvp-development', price: '₹50,000 to ₹1,00,000', minPrice: 50000, maxPrice: 100000, detail: 'For a first release around one core workflow. The final figure depends on your requirements: users, screens and integrations.' },
     { name: 'CRM & automation', service: 'crm-automation', price: 'From ₹1,00,000', minPrice: 100000, detail: 'For connecting your forms, CRM and follow-up. The final figure depends on the tools, workflows and team involved.' },
@@ -49,8 +44,8 @@ export const site = {
       name: 'Website design & development',
       title: 'Custom Website Design for Service Businesses | D3 Agency',
       heading: 'Custom websites for service businesses',
-      description: 'Get a custom website that explains your services, shows your work and makes it easy to enquire. Dhruv handles design, development and launch.',
-      intro: 'D3 Agency designs and builds websites for service businesses that need to explain what they do, show their work and turn interest into project enquiries. Work directly with Dhruv on a new site or a redesign.',
+      description: 'Get a custom website that explains your services, shows your work and makes it easy to enquire. We handle design, development and launch.',
+      intro: 'D3 Agency designs and builds websites for service businesses that need to explain what they do, show their work and turn interest into project enquiries. Work with us on a new site or a redesign.',
       when: 'This is a good fit if you’re launching a business, sending prospects to a site that no longer reflects your work, or relying on email and social messages to explain what you offer.',
       deliverables: [
         'Page structure built around your services, proof of work and the questions prospects ask before getting in touch.',
@@ -73,8 +68,8 @@ export const site = {
       name: 'Web apps & MVP development',
       title: 'Web App & MVP Development for Founders | D3 Agency',
       heading: 'Web app and MVP development for founders',
-      description: 'Build a web app MVP, customer portal or internal tool with D3 Agency. Work with Dhruv to scope the first release and put it in front of real users.',
-      intro: 'D3 Agency builds web app MVPs, customer portals, dashboards and internal tools. Dhruv works with you to define the first workflow, build it and get it in front of the people who will use it.',
+      description: 'Build a web app MVP, customer portal or internal tool with D3 Agency. We work with you to scope the first release and put it in front of real users.',
+      intro: 'D3 Agency builds web app MVPs, customer portals, dashboards and internal tools. We work with you to define the first workflow, build it and get it in front of the people who will use it.',
       when: 'This is a good fit if you have a product idea with a clear first user, or your team is managing a recurring workflow across spreadsheets and email.',
       deliverables: [
         'A first-release scope that identifies the primary user, their main task and what they need to complete it.',
@@ -87,7 +82,7 @@ export const site = {
       faqs: [
         { question: 'How much does a web app MVP cost?', answer: 'A small web app MVP from D3 Agency costs ₹50,000 to ₹1,00,000. Where it lands in that range depends on the number of users, screens and integrations in the first release. You get a fixed estimate after the scoping call, before work starts.' },
         { question: 'What is a web app MVP?', answer: 'A web app MVP is the smallest usable version of a product that lets real users complete its core task. For a customer portal, that might mean letting customers sign in and see the status of a request before adding messaging or reporting.' },
-        { question: 'Do I need wireframes or a full specification?', answer: 'You can start with a description of who the app is for and what they should be able to do. Sketches, spreadsheets or examples of the current workflow can help Dhruv estimate the work and define the first release.' },
+        { question: 'Do I need wireframes or a full specification?', answer: 'You can start with a description of who the app is for and what they should be able to do. Sketches, spreadsheets or examples of the current workflow can help us estimate the work and define the first release.' },
         { question: 'Can you build an internal tool for an existing business?', answer: 'Yes. Share a workflow your team repeats, who is involved and where the data lives today. We can scope a dashboard or tool around the steps that take the most time.' },
       ],
     },
@@ -98,7 +93,7 @@ export const site = {
       title: 'CRM Integration & Lead Follow-Up Automation | D3 Agency',
       heading: 'CRM integration and lead follow-up automation',
       description: 'Send website enquiries to your CRM, notify the right person and automate acknowledgements or reminders. D3 Agency builds workflows around your tools.',
-      intro: 'D3 Agency connects website forms, CRMs and the tools your team already uses. Dhruv builds workflows that capture enquiries, route them to the right person and help your team follow up.',
+      intro: 'D3 Agency connects website forms, CRMs and the tools your team already uses. We build workflows that capture enquiries, route them to the right person and help your team follow up.',
       when: 'This is a good fit if enquiries sit in an email inbox, someone retypes every lead into a CRM, or follow-up depends on remembering who needs a reply.',
       deliverables: [
         'A map of how an enquiry arrives, which fields your team needs and who should handle it.',
@@ -110,7 +105,7 @@ export const site = {
       ],
       faqs: [
         { question: 'How much does CRM automation cost?', answer: 'CRM and workflow automation projects from D3 Agency start at ₹1,00,000. The final cost depends on which tools need connecting, how many workflows you automate and who is involved. You get an estimate after the scoping call, before work starts.' },
-        { question: 'Can you connect my existing website form to my CRM?', answer: 'Yes, if the form and CRM provide a suitable integration, API or webhook. Share the tools and the fields you need to capture. Dhruv can check what the integration supports before scoping it.' },
+        { question: 'Can you connect my existing website form to my CRM?', answer: 'Yes, if the form and CRM provide a suitable integration, API or webhook. Share the tools and the fields you need to capture. We can check what the integration supports before scoping it.' },
         { question: 'Which parts of lead follow-up can I automate?', answer: 'A form submission can create a lead, send an acknowledgement, notify the person responsible and schedule a follow-up reminder. Your team can still review and reply to the enquiry personally.' },
         { question: 'Do I need to switch CRM tools?', answer: 'Start with the CRM you already use. Whether it can handle the workflow depends on the available integrations and what you want to automate.' },
       ],
@@ -118,9 +113,9 @@ export const site = {
   ],
   faqs: [
     { question: 'Why is it called D3 Agency?', answer: 'd3 is a square on a chessboard. Moving a pawn to d3 is a quiet, solid opening that keeps options open for later. D3 Agency works the same way. It ships the smallest version of a website or web app that works, then builds the next move on real feedback.' },
-    { question: 'What does D3 Agency do?', answer: 'D3 Agency is an independent studio run by Dhruv. It designs and builds custom websites, develops web app MVPs, and connects website enquiries to CRMs and follow-up workflows.' },
+    { question: 'What does D3 Agency do?', answer: 'D3 Agency is an independent studio. It designs and builds custom websites, develops web app MVPs, and connects website enquiries to CRMs and follow-up workflows.' },
     { question: 'Who does D3 Agency work with?', answer: 'D3 Agency works with founders launching a first web app and service businesses that need a new website, a redesign or a better way to handle enquiries.' },
-    { question: 'How does a project work?', answer: 'We start by talking through what you want to build and agreeing the scope. Dhruv designs and develops the project with check-ins along the way, then helps you launch it.' },
+    { question: 'How does a project work?', answer: 'We start by talking through what you want to build and agreeing the scope. We design and develop the project with check-ins along the way, then helps you launch it.' },
     { question: 'How much does a website or web app cost?', answer: 'A small web app MVP costs ₹50,000 to ₹1,00,000, depending on requirements. CRM and automation projects start at ₹1,00,000. Websites and enterprise projects are quoted after a short call about scope, and you get the estimate before any work begins.' },
   ],
 };

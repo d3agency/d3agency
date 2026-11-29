@@ -13,7 +13,7 @@ ${site.slogan} ${site.nameStory}
 
 Website: ${home}
 Contact: ${site.email} or the enquiry form at ${home}#contact
-Founder: Dhruv, who designs and develops every project.
+Founder: Dhruv. D3 Agency designs, builds and launches every project as a studio.
 Alternate names: D3, D3 Tech, d3tech.
 
 ## Services

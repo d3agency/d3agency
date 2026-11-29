@@ -99,16 +99,16 @@ export function connectContactForm(form) {
       } else {
         status.dataset.state = 'error';
         status.textContent = [401, 403, 404].includes(response.status)
-          ? 'This form is temporarily unavailable. Please email me below.'
+          ? 'This form is temporarily unavailable. Please email us at contact@d3tech.agency.'
           : response.status === 429
             ? 'Too many attempts. Please wait a minute before trying again.'
-            : 'Your message couldn’t be sent. Please try again, or email me below.';
+            : 'Your message couldn’t be sent. Please try again, or email us at contact@d3tech.agency.';
       }
     } catch {
       status.dataset.state = 'error';
       status.textContent = controller.signal.aborted
-        ? 'The request timed out. Delivery couldn’t be confirmed. Please email me below if needed.'
-        : 'Connection lost. Delivery couldn’t be confirmed. Please check your connection or email me below.';
+        ? 'The request timed out. Delivery couldn’t be confirmed. Please email us at contact@d3tech.agency if needed.'
+        : 'Connection lost. Delivery couldn’t be confirmed. Please check your connection or email us at contact@d3tech.agency.';
     } finally {
       clearTimeout(timeout);
       pending = false;
