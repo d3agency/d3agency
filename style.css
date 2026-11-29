@@ -256,6 +256,46 @@ a { color: inherit; }
   color: var(--color-accent);
 }
 
+.pricing {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-rule);
+}
+
+.plan h3 { font-size: 1rem; font-weight: 600; }
+
+.plan-price {
+  font: 400 clamp(2rem, 3.2vw, 2.6rem)/1 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--color-accent);
+}
+
+.plan p:not(.plan-price) { font-size: 1rem; line-height: 1.55; }
+
+.plan .text-link { margin-top: auto; padding-top: var(--space-2); font-size: 0.95rem; }
+
+.price-tag {
+  margin-top: var(--space-5);
+  font: 400 1.6rem/1.1 var(--font-display);
+  color: var(--color-accent);
+}
+
+.price-tag span {
+  display: block;
+  margin-bottom: var(--space-1);
+  font: 400 0.9rem/1.4 var(--font-body);
+  color: var(--color-ink);
+}
+
 .section-sub {
   max-width: var(--measure);
   margin-top: var(--space-4);
@@ -620,6 +660,8 @@ html.js-reveal .project[data-reveal] {
   .proof { grid-template-columns: 1fr; gap: var(--space-4); }
 
   .process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .pricing { grid-template-columns: 1fr; gap: var(--space-6); }
 
   .project { grid-template-columns: 2rem minmax(0, 1fr); }
 

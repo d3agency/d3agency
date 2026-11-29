@@ -23,11 +23,16 @@ const website = {
   '@type': 'WebSite', '@id': websiteId, url: home, name: site.name, alternateName,
   publisher: { '@id': organizationId }, inLanguage: 'en',
 };
+const priceFor = service => site.pricing.find(plan => plan.service === service.slug);
 const serviceEntity = service => {
   const url = `${site.origin}${servicePath(service)}`;
+  const plan = priceFor(service);
   return {
     '@type': 'Service', '@id': `${url}#service`, name: service.name, description: service.intro,
-    url, provider: { '@id': organizationId },
+    url, provider: { '@id': organizationId }, areaServed: 'Worldwide',
+    ...(plan ? { offers: { '@type': 'Offer', name: plan.name, description: plan.detail, priceCurrency: 'INR', priceSpecification: {
+      '@type': 'PriceSpecification', priceCurrency: 'INR', minPrice: plan.minPrice, ...(plan.maxPrice ? { maxPrice: plan.maxPrice } : {}),
+    } } } : {}),
   };
 };
 
@@ -113,6 +118,9 @@ ${site.proof.map(({ value, label }) => `<li><span class="proof-value">${esc(valu
 const process = `<ol class="process">
 ${site.process.map(({ name, detail }, index) => `<li data-reveal><span class="num">0${index + 1}</span><h3>${esc(name)}</h3><p>${esc(detail)}</p></li>`).join('\n')}
 </ol>`;
+const pricing = `<div class="pricing">
+${site.pricing.map(plan => `<article class="plan" data-reveal><h3>${esc(plan.name)}</h3><p class="plan-price">${esc(plan.price)}</p><p>${esc(plan.detail)}</p>${plan.service ? `<a class="text-link" href="${servicePath(site.services.find(service => service.slug === plan.service))}">What’s included</a>` : '<a class="text-link" href="#contact">Start a conversation</a>'}</article>`).join('\n')}
+</div>`;
 const faq = questions => `<dl class="answer-list">
 ${questions.map(({ question, answer }) => `<div><dt>${esc(question)}</dt><dd>${esc(answer)}</dd></div>`).join('\n')}
 </dl>`;
@@ -122,13 +130,15 @@ source = fill(source, 'seo', metadata(site));
 source = fill(source, 'hero', hero);
 source = fill(source, 'services', services);
 source = fill(source, 'process', process);
+source = fill(source, 'pricing', pricing);
 source = fill(source, 'faq', faq(site.faqs));
 writeFileSync('index.html', source);
 
 const header = source.slice(0, source.indexOf('<main id="main">'))
   .replace('href="#services"', 'href="/#services"')
   .replace('href="#work"', 'href="/#work"')
-  .replace('href="#process"', 'href="/#process"');
+  .replace('href="#process"', 'href="/#process"')
+  .replace('href="#pricing"', 'href="/#pricing"');
 const footer = source.slice(source.indexOf('<footer class="ground"'));
 for (const service of site.services) {
   const path = servicePath(service).slice(1);
@@ -139,6 +149,7 @@ for (const service of site.services) {
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">${esc(service.name)}</span></nav>
 <h1 id="hero-title">${esc(service.heading)}</h1>
 <p class="lede">${esc(service.intro)}</p>
+${priceFor(service) ? `<p class="price-tag"><span>${esc(priceFor(service).name)}</span> ${esc(priceFor(service).price)}</p>` : ''}
 <a class="button" href="#contact">Discuss your project</a>
 </div>
 </section>
@@ -193,6 +204,10 @@ ${site.services.map(service => `- [${service.name}](${site.origin}${servicePath(
 ## Work
 
 ${[...new Map(site.services.flatMap(service => service.work).map(project => [project.id, project])).values()].map(project => `- ${project.name}: ${project.detail}`).join('\n')}
+
+## Pricing (INR)
+
+${site.pricing.map(plan => `- ${plan.name}: ${plan.price}. ${plan.detail}`).join('\n')}
 
 ## How a project works
 

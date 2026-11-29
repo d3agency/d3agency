@@ -90,7 +90,7 @@ for path, page in pages.items():
 
     links = {attrs.get('href') for tag, attrs in page.tags if tag == 'a'}
     assert '#contact' in links and 'contact-form' in page.ids, path
-    assert 'mailto:dhruvdabhi101@gmail.com' in links, path
+    assert 'mailto:contact@d3tech.agency' in links, path
     assert any(tag == 'dl' and 'answer-list' in attrs.get('class', '').split()
                for tag, attrs in page.tags), path
     assert paths - {path} - {'/'} <= links, path

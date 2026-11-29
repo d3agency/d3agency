@@ -1,7 +1,7 @@
 export const site = {
   origin: 'https://d3tech.agency',
   name: 'D3 Agency',
-  email: 'dhruvdabhi101@gmail.com',
+  email: 'contact@d3tech.agency',
   title: 'D3 Agency: Websites, Web Apps & CRM Automation for Founders',
   description: 'D3 Agency is Dhruv’s one-person studio. It builds websites that win enquiries, web app MVPs and CRM automation for founders and service businesses.',
   slogan: 'Your next move, built.',
@@ -12,6 +12,11 @@ export const site = {
     { value: '2', label: 'client websites live: Elevora and Mankrruuti' },
     { value: '1', label: 'in-house CRM, D3CRM, that receives every enquiry sent from this site' },
     { value: '1', label: 'developer you work with, from scope to launch' },
+  ],
+  pricing: [
+    { name: 'Small web app MVP', service: 'mvp-development', price: '₹50,000 to ₹1,00,000', minPrice: 50000, maxPrice: 100000, detail: 'For a first release around one core workflow. The final figure depends on your requirements: users, screens and integrations.' },
+    { name: 'CRM & automation', service: 'crm-automation', price: 'From ₹1,00,000', minPrice: 100000, detail: 'For connecting your forms, CRM and follow-up. The final figure depends on the tools, workflows and team involved.' },
+    { name: 'Enterprise', price: 'Contact us', detail: 'For larger builds, several teams or ongoing work. We scope it together on a call.' },
   ],
   process: [
     { name: 'Opening', detail: 'A call about what you want to build, who it is for and what a visitor or user should do first.' },
@@ -62,6 +67,7 @@ export const site = {
         { id: 'd3crm', name: 'D3CRM', detail: 'D3 Agency’s own website-enquiry CRM captures form submissions and gives teams an inbox for following up. This site uses it for project enquiries.' },
       ],
       faqs: [
+        { question: 'How much does a web app MVP cost?', answer: 'A small web app MVP from D3 Agency costs ₹50,000 to ₹1,00,000. Where it lands in that range depends on the number of users, screens and integrations in the first release. You get a fixed estimate after the scoping call, before work starts.' },
         { question: 'What is a web app MVP?', answer: 'A web app MVP is the smallest usable version of a product that lets real users complete its core task. For a customer portal, that might mean letting customers sign in and see the status of a request before adding messaging or reporting.' },
         { question: 'Do I need wireframes or a full specification?', answer: 'You can start with a description of who the app is for and what they should be able to do. Sketches, spreadsheets or examples of the current workflow can help Dhruv estimate the work and define the first release.' },
         { question: 'Can you build an internal tool for an existing business?', answer: 'Yes. Share a workflow your team repeats, who is involved and where the data lives today. We can scope a dashboard or tool around the steps that take the most time.' },
@@ -85,6 +91,7 @@ export const site = {
         { id: 'd3crm', name: 'D3 Agency’s enquiry workflow', detail: 'This website sends its contact form to D3CRM. The form gives visitors a confirmation when the enquiry is accepted and keeps their draft if sending fails.' },
       ],
       faqs: [
+        { question: 'How much does CRM automation cost?', answer: 'CRM and workflow automation projects from D3 Agency start at ₹1,00,000. The final cost depends on which tools need connecting, how many workflows you automate and who is involved. You get an estimate after the scoping call, before work starts.' },
         { question: 'Can you connect my existing website form to my CRM?', answer: 'Yes, if the form and CRM provide a suitable integration, API or webhook. Share the tools and the fields you need to capture. Dhruv can check what the integration supports before scoping it.' },
         { question: 'Which parts of lead follow-up can I automate?', answer: 'A form submission can create a lead, send an acknowledgement, notify the person responsible and schedule a follow-up reminder. Your team can still review and reply to the enquiry personally.' },
         { question: 'Do I need to switch CRM tools?', answer: 'Start with the CRM you already use. Whether it can handle the workflow depends on the available integrations and what you want to automate.' },
@@ -96,7 +103,7 @@ export const site = {
     { question: 'What does D3 Agency do?', answer: 'D3 Agency is an independent studio run by Dhruv. It designs and builds custom websites, develops web app MVPs, and connects website enquiries to CRMs and follow-up workflows.' },
     { question: 'Who does D3 Agency work with?', answer: 'D3 Agency works with founders launching a first web app and service businesses that need a new website, a redesign or a better way to handle enquiries.' },
     { question: 'How does a project work?', answer: 'We start by talking through what you want to build and agreeing the scope. Dhruv designs and develops the project with check-ins along the way, then helps you launch it.' },
-    { question: 'How much does a website or web app cost?', answer: 'Cost depends on the pages, features and integrations you need. Share your goal, target launch date and any budget range. Dhruv will discuss the scope and estimate with you before work begins.' },
+    { question: 'How much does a website or web app cost?', answer: 'A small web app MVP costs ₹50,000 to ₹1,00,000, depending on requirements. CRM and automation projects start at ₹1,00,000. Websites and enterprise projects are quoted after a short call about scope, and you get the estimate before any work begins.' },
   ],
 };
 

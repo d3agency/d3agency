@@ -5,7 +5,7 @@
 Your next move, built. In chess, d3 is a quiet opening move. It commits to nothing flashy and opens a line for every piece that follows. D3 Agency builds the same way: the smallest version that works, live quickly, then the next move.
 
 Website: https://d3tech.agency/
-Contact: dhruvdabhi101@gmail.com or the enquiry form at https://d3tech.agency/#contact
+Contact: contact@d3tech.agency or the enquiry form at https://d3tech.agency/#contact
 Founder: Dhruv, who designs and develops every project.
 Alternate names: D3, D3 Tech, d3tech.
 
@@ -20,6 +20,12 @@ Alternate names: D3, D3 Tech, d3tech.
 - Mankrruuti Design Studio: A portfolio website that brings together interiors, curtains and made-to-order furniture projects from an Ahmedabad design studio.
 - Elevora Talent Partners: A website for a talent partner with distinct paths for employers and professionals.
 - D3 Agency’s enquiry workflow: This website sends its contact form to D3CRM. The form gives visitors a confirmation when the enquiry is accepted and keeps their draft if sending fails.
+
+## Pricing (INR)
+
+- Small web app MVP: ₹50,000 to ₹1,00,000. For a first release around one core workflow. The final figure depends on your requirements: users, screens and integrations.
+- CRM & automation: From ₹1,00,000. For connecting your forms, CRM and follow-up. The final figure depends on the tools, workflows and team involved.
+- Enterprise: Contact us. For larger builds, several teams or ongoing work. We scope it together on a call.
 
 ## How a project works
 
@@ -48,7 +54,7 @@ We start by talking through what you want to build and agreeing the scope. Dhruv
 
 ### How much does a website or web app cost?
 
-Cost depends on the pages, features and integrations you need. Share your goal, target launch date and any budget range. Dhruv will discuss the scope and estimate with you before work begins.
+A small web app MVP costs ₹50,000 to ₹1,00,000, depending on requirements. CRM and automation projects start at ₹1,00,000. Websites and enterprise projects are quoted after a short call about scope, and you get the estimate before any work begins.
 
 ## Website design & development
 
@@ -66,6 +72,10 @@ Yes. If your CRM supports an integration, the form can send new enquiries there.
 
 ## Web apps & MVP development
 
+### How much does a web app MVP cost?
+
+A small web app MVP from D3 Agency costs ₹50,000 to ₹1,00,000. Where it lands in that range depends on the number of users, screens and integrations in the first release. You get a fixed estimate after the scoping call, before work starts.
+
 ### What is a web app MVP?
 
 A web app MVP is the smallest usable version of a product that lets real users complete its core task. For a customer portal, that might mean letting customers sign in and see the status of a request before adding messaging or reporting.
@@ -79,6 +89,10 @@ You can start with a description of who the app is for and what they should be a
 Yes. Share a workflow your team repeats, who is involved and where the data lives today. We can scope a dashboard or tool around the steps that take the most time.
 
 ## CRM & workflow automation
+
+### How much does CRM automation cost?
+
+CRM and workflow automation projects from D3 Agency start at ₹1,00,000. The final cost depends on which tools need connecting, how many workflows you automate and who is involved. You get an estimate after the scoping call, before work starts.
 
 ### Can you connect my existing website form to my CRM?
 
