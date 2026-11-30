@@ -132,6 +132,12 @@ assert 'User-agent: *\nAllow: /' in robots and f'Sitemap: {origin}/sitemap.xml' 
 llms = (root / 'llms.txt').read_text()
 assert (root / 'llm.txt').read_text() == llms
 assert all(url in llms for url in locations)
+not_found = Page((root / '404.html').read_text())
+assert sum(tag == 'h1' for tag, _ in not_found.tags) == 1
+assert any(tag == 'meta' and attrs.get('name') == 'robots' and 'noindex' in attrs['content']
+           for tag, attrs in not_found.tags)
+assert not any(tag == 'link' and attrs.get('rel') == 'canonical' for tag, attrs in not_found.tags)
+assert {'/', case_studies, '/#contact'} <= {attrs.get('href') for tag, attrs in not_found.tags if tag == 'a'}
 bots = ('OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot',
         'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot')
 for bot in bots:
@@ -146,4 +152,4 @@ for path, page in pages.items():
     assert '<noscript>' in html and 'loading="lazy"' in html and 'width="1800" height="1005"' in html, path
     assert 'href="/font-5.ttf"' in html and 'href="/font-0.ttf"' in html, f'{path}: font preloads'
     assert 'theme-color' in html and 'apple-touch-icon' in html, path
-print(f'Verified {len(pages)} built pages, service schema, enquiry paths, sharing metadata and crawl files.')
+print(f'Verified {len(pages)} built pages, custom 404, service schema, enquiry paths, sharing metadata and crawl files.')

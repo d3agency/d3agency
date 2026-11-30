@@ -5,9 +5,9 @@ import { ogImage, structuredData } from '../lib/seo.js';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-const { page, service, path } = Astro.props;
+const { page, service, path, notFound = false } = Astro.props;
 const url = `${site.origin}${path}`;
-const jsonLd = structuredData(page, url, service);
+const jsonLd = notFound ? undefined : structuredData(page, url, service);
 ---
 <!doctype html>
 <html lang="en">
@@ -17,7 +17,8 @@ const jsonLd = structuredData(page, url, service);
 <meta name="theme-color" content="#073998">
 <title>{page.title}</title>
 <meta name="description" content={page.description}>
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content={notFound ? 'noindex, follow' : 'index, follow, max-image-preview:large'}>
+{!notFound && <Fragment>
 <link rel="canonical" href={url}>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content={site.name}>
@@ -35,6 +36,7 @@ const jsonLd = structuredData(page, url, service);
 <meta name="twitter:image" content={ogImage.url}>
 <meta name="twitter:image:alt" content={ogImage.alt}>
 <script type="application/ld+json" set:html={jsonLd}></script>
+</Fragment>}
 <link rel="icon" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/font-5.ttf" as="font" type="font/ttf" crossorigin>
@@ -43,11 +45,11 @@ const jsonLd = structuredData(page, url, service);
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<Header path={path} />
+<Header path={path} contactHref={notFound ? '/#contact' : '#contact'} />
 <main id="main">
 <slot />
 </main>
-<Footer />
+{!notFound && <Footer />}
 <script>
   import '../scripts/main.js';
 </script>

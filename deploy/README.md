@@ -57,4 +57,4 @@ curl --fail --head https://d3tech.agency/og/home.png
 
 Verify the domain in Google Search Console and Bing Webmaster Tools and submit `https://d3tech.agency/sitemap.xml`. Use URL Inspection on the homepage and service pages after launch. Check social previews in the destination platform’s debugger; existing shares may retain cached metadata. Run PageSpeed Insights against production for actual mobile performance and field data when available. No Search Console verification token has been invented or embedded.
 
-The build contains a homepage and three service pages with directory URLs. Keep real missing-file 404 responses; do not introduce a single-page-app catch-all for arbitrary paths. The reports directory is internal and is not copied into `dist`.
+The static server uses `dist/404.html` for missing URLs and preserves the HTTP 404 status. After changing the error page or its routing, verify both the status and the page content with `curl -i https://d3tech.agency/nonexistent-page/`. The reports directory is internal and is not copied into `dist`.
