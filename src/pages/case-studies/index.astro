@@ -1,0 +1,77 @@
+---
+import { caseStudiesPath, site } from '../../data/site.js';
+import Layout from '../../layouts/Layout.astro';
+
+const page = {
+  title: 'Case Studies | D3 Agency',
+  description: 'See what D3 Agency built for Elevora Talent Partners and Mankrruuti Design Studio, and how we use D3CRM to manage our own website enquiries.',
+};
+---
+<Layout page={page} path={caseStudiesPath}>
+  <section class="hero studies-intro" aria-labelledby="studies-title">
+    <div class="wrap">
+      <h1 id="studies-title">Case studies</h1>
+      <p class="lede">What we built for two clients and how we use D3CRM to handle our own project enquiries.</p>
+      <nav aria-label="Projects">
+        <ul class="study-index">
+          {site.projects.map(project => <li><a class="text-link" href={`#${project.id}`}>{project.name}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <div class="wrap">
+    {site.projects.map(project => (
+      <article class="section study" id={project.id} aria-labelledby={`${project.id}-title`}>
+        <header>
+          <p class="study-category">{project.category}</p>
+          <h2 id={`${project.id}-title`}>{project.name}</h2>
+          <a class="text-link study-link" href={project.url}>Visit {project.name}</a>
+        </header>
+        <dl class="study-details">
+          <div><dt>The goal</dt><dd>{project.goal}</dd></div>
+          <div><dt>What we built</dt><dd>{project.approach}</dd></div>
+          <div><dt>What shipped</dt><dd>{project.result}</dd></div>
+        </dl>
+      </article>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .studies-intro { padding: var(--space-7) 0 var(--space-8); }
+
+  .study-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding: 0;
+    margin: var(--space-5) 0 0;
+    list-style: none;
+  }
+
+  .study {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: var(--space-6);
+    border-top: 1px solid var(--color-rule);
+    padding-block: var(--space-7);
+  }
+
+  .study:last-child { margin-bottom: var(--space-7); }
+
+  .study-category {
+    margin-bottom: var(--space-2);
+    color: var(--color-accent);
+    font-size: 0.875rem;
+  }
+
+  .study-link { display: inline-block; margin-top: var(--space-3); }
+  .study-details { display: grid; gap: var(--space-5); margin: 0; }
+  .study-details dt { font-weight: 600; }
+  .study-details dd { margin: var(--space-1) 0 0; }
+
+  @media (max-width: 700px) {
+    .study { grid-template-columns: 1fr; }
+  }
+</style>

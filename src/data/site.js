@@ -14,9 +14,30 @@ export const site = {
     { value: '4', label: 'stages from first call to launch, all run by one team' },
   ],
   projects: [
-    { id: 'elevora', name: 'Elevora Talent Partners', url: 'https://www.elevorapartners.pro/', blurb: 'A website with separate paths for employers and professionals looking for career support.' },
-    { id: 'mankrruuti', name: 'Mankrruuti Design Studio', url: 'https://mankrruuti.com/', blurb: 'A portfolio website for an Ahmedabad studio working across interiors, curtains and made-to-order furniture.' },
-    { id: 'd3crm', name: 'D3CRM', url: 'https://d3crm.tech/', blurb: 'D3 Agency’s in-house CRM for managing website enquiries. The form on this site sends enquiries to D3CRM.' },
+    {
+      id: 'elevora', name: 'Elevora Talent Partners', url: 'https://www.elevorapartners.pro/',
+      blurb: 'A website with separate paths for employers and professionals looking for career support.',
+      category: 'Website design & development',
+      goal: 'Elevora brings software development, recruitment and career support together. The site needed to help visitors find the right service, whether they came to build a product, hire someone or make a career move.',
+      approach: 'We organised the homepage around those three needs and gave companies and professionals their own routes. Software development has a dedicated section where visitors can browse by type of project.',
+      result: 'The live site gives employers a route to start a conversation and gives job seekers a dedicated career support page.',
+    },
+    {
+      id: 'mankrruuti', name: 'Mankrruuti Design Studio', url: 'https://mankrruuti.com/',
+      blurb: 'A portfolio website for an Ahmedabad studio working across interiors, curtains and made-to-order furniture.',
+      category: 'Portfolio website',
+      goal: 'The Ahmedabad studio needed one place to present its interior design, curtain and custom furniture services and help prospective clients get in touch.',
+      approach: 'We gave each service its own place on the site, with space to describe the work and show materials and finished looks. We connected the enquiry form to WhatsApp, where the studio can continue the conversation.',
+      result: 'Visitors can explore the three services and use the form to open a WhatsApp message with their enquiry details already filled in.',
+    },
+    {
+      id: 'd3crm', name: 'D3CRM', url: 'https://d3crm.tech/',
+      blurb: 'D3 Agency’s in-house CRM for managing website enquiries. The form on this site sends enquiries to D3CRM.',
+      category: 'In-house web app & CRM integration',
+      goal: 'We wanted a single inbox for enquiries from the agency website, with a clear way for visitors to tell whether their message went through.',
+      approach: 'We built D3CRM around incoming form submissions and connected our own contact form to it. The form confirms accepted enquiries and keeps the visitor’s draft if sending fails.',
+      result: 'Project enquiries submitted on d3tech.agency arrive directly in the D3CRM inbox for follow-up.',
+    },
   ],
   sections: {
     services: { title: 'How we can help' },
@@ -121,3 +142,4 @@ export const site = {
 };
 
 export const servicePath = service => `/services/${service.slug}/`;
+export const caseStudiesPath = '/case-studies/';

@@ -43,9 +43,7 @@ const faqPage = (url, questions) => ({
   mainEntity: questions.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
 });
 
-/** JSON-LD graph for the homepage, or for a service page when `service` is given. */
-export function structuredData(page, service) {
-  const url = service ? serviceUrl(service) : home;
+export function structuredData(page, url, service) {
   const graph = [organization, website, {
     '@type': 'WebPage', '@id': `${url}#webpage`, url, name: page.title, description: page.description,
     isPartOf: { '@id': websiteId }, inLanguage: 'en', dateModified: buildDate,
@@ -60,10 +58,10 @@ export function structuredData(page, service) {
         { '@type': 'ListItem', position: 2, name: service.name, item: url },
       ],
     });
-  } else {
+  } else if (url === home) {
     graph.push(...site.services.map(serviceEntity));
   }
-  graph.push(faqPage(url, page.faqs));
+  if (page.faqs?.length) graph.push(faqPage(url, page.faqs));
   // "<" is escaped so no string in the data can close the script tag.
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
 }

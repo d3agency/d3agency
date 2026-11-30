@@ -10,7 +10,9 @@ from urllib.parse import unquote, urlparse
 
 root = Path('dist')
 origin = 'https://d3tech.agency'
-paths = {'/', '/services/website-design/', '/services/mvp-development/', '/services/crm-automation/'}
+service_paths = {'/services/website-design/', '/services/mvp-development/', '/services/crm-automation/'}
+case_studies = '/case-studies/'
+paths = {'/', case_studies} | service_paths
 
 
 class Page(HTMLParser):
@@ -68,7 +70,7 @@ for path, page in pages.items():
 
     assert len(page.jsons) == 1
     graph = page.jsons[0]['@graph']
-    assert {'Organization', 'WebSite', 'WebPage', 'Service'} <= {item['@type'] for item in graph}
+    assert {'Organization', 'WebSite', 'WebPage'} <= {item['@type'] for item in graph}
     website = next(item for item in graph if item['@type'] == 'WebSite')
     assert {'D3', 'D3 Tech'} <= set(website['alternateName'])
     webpage = next(item for item in graph if item['@type'] == 'WebPage')
@@ -76,24 +78,31 @@ for path, page in pages.items():
     assert webpage['name'] == metas['og:title'] and webpage['description'] == metas['description']
     services = [item for item in graph if item['@type'] == 'Service']
     if path == '/':
-        assert {item['url'] for item in services} == {origin + p for p in paths - {'/'}}
-    else:
+        assert {item['url'] for item in services} == {origin + p for p in service_paths}
+    elif path in service_paths:
         assert [item['url'] for item in services] == [url]
         assert webpage['about']['@id'] == services[0]['@id']
         breadcrumbs = next(item for item in graph if item['@type'] == 'BreadcrumbList')
         assert [item['item'] for item in breadcrumbs['itemListElement']] == [origin + '/', url]
 
-    faq = next(item for item in graph if item['@type'] == 'FAQPage')
-    visible = [unescape(q) for q in re.findall(r'<dt>([^<]*)</dt>', (root / path.lstrip('/') / 'index.html').read_text())]
-    assert [item['name'] for item in faq['mainEntity']] == visible, (path, 'FAQPage must mirror visible questions')
+    if path == case_studies:
+        assert not services and all(item['@type'] != 'FAQPage' for item in graph), path
+        articles = {attrs.get('id') for tag, attrs in page.tags if tag == 'article'}
+        assert articles == {'elevora', 'mankrruuti', 'd3crm'}, path
+    else:
+        faq = next(item for item in graph if item['@type'] == 'FAQPage')
+        visible = [unescape(q) for q in re.findall(r'<dt>([^<]*)</dt>', (root / path.lstrip('/') / 'index.html').read_text())]
+        assert [item['name'] for item in faq['mainEntity']] == visible, (path, 'FAQPage must mirror visible questions')
+        assert any(tag == 'dl' and 'answer-list' in attrs.get('class', '').split()
+                   for tag, attrs in page.tags), path
     assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', webpage['dateModified']), path
 
     links = {attrs.get('href') for tag, attrs in page.tags if tag == 'a'}
     assert '#contact' in links and 'contact-form' in page.ids, path
     assert 'mailto:contact@d3tech.agency' in links, path
-    assert any(tag == 'dl' and 'answer-list' in attrs.get('class', '').split()
-               for tag, attrs in page.tags), path
-    assert paths - {path} - {'/'} <= links, path
+    assert case_studies in links, path
+    if path != case_studies:
+        assert service_paths - {path} <= links, path
     for tag, attrs in page.tags:
         attr = {'a': 'href', 'link': 'href', 'script': 'src', 'img': 'src'}.get(tag)
         if attr is None or attr not in attrs:

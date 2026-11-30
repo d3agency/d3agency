@@ -1,5 +1,5 @@
 ---
-import { site, servicePath } from '../data/site.js';
+import { caseStudiesPath, site, servicePath } from '../data/site.js';
 import { planFor } from '../lib/seo.js';
 import Layout from '../layouts/Layout.astro';
 import FAQList from './FAQList.astro';
@@ -27,7 +27,7 @@ const plan = planFor(service);
 <section class="section"><div class="wrap">
 <h2>Where has D3 Agency done this before?</h2>
 <dl class="answer-list">
-{service.work.map(project => <div><dt><a class="text-link" href={`/#${project.id}`}>{project.name}</a></dt><dd>{project.detail}</dd></div>)}
+{service.work.map(project => <div><dt><a class="text-link" href={`${caseStudiesPath}#${project.id}`}>{project.name}</a></dt><dd>{project.detail}</dd></div>)}
 </dl>
 </div></section>
 <section class="section"><div class="wrap">

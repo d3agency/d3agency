@@ -7,7 +7,7 @@ import Footer from '../components/Footer.astro';
 
 const { page, service, path } = Astro.props;
 const url = `${site.origin}${path}`;
-const jsonLd = structuredData(page, service);
+const jsonLd = structuredData(page, url, service);
 ---
 <!doctype html>
 <html lang="en">
@@ -43,7 +43,7 @@ const jsonLd = structuredData(page, service);
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<Header home={path === '/'} />
+<Header path={path} />
 <main id="main">
 <slot />
 </main>

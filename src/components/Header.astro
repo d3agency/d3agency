@@ -1,10 +1,17 @@
 ---
-const { home = false } = Astro.props;
-const prefix = home ? '' : '/';
+import { caseStudiesPath } from '../data/site.js';
+
+const { path } = Astro.props;
+const prefix = path === '/' ? '' : '/';
 ---
 <header class="mast">
 <div class="wrap mast-bar">
 <a class="logo" href="/" aria-label="D3 Agency home"><span class="logo-mark">D3</span><span class="logo-word">Agency</span></a>
-<nav aria-label="Main navigation"><a href={`${prefix}#services`}>Services</a><a href={`${prefix}#work`}>Work</a><a href={`${prefix}#process`}>Process</a><a href={`${prefix}#pricing`}>Pricing</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main navigation"><a href={`${prefix}#services`}>Services</a><a href={caseStudiesPath} aria-current={path === caseStudiesPath ? 'page' : undefined}>Case studies</a><a href={`${prefix}#process`}>Process</a><a href={`${prefix}#pricing`}>Pricing</a><a href="#contact">Contact</a></nav>
 </div>
 </header>
+
+<style>
+  nav { flex-wrap: wrap; }
+  [aria-current='page'] { text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

@@ -1,10 +1,9 @@
-import { site, servicePath } from '../data/site.js';
+import { caseStudiesPath, site, servicePath } from '../data/site.js';
 import { buildDate, home } from './seo.js';
 
 const qa = questions => questions.map(({ question, answer }) => `### ${question}\n\n${answer}`).join('\n\n');
 
 export function llmsText() {
-  const work = [...new Map(site.services.flatMap(service => service.work).map(project => [project.id, project])).values()];
   return `# ${site.name}
 
 > ${site.definition}
@@ -20,9 +19,9 @@ Alternate names: D3, D3 Tech, d3tech.
 
 ${site.services.map(service => `- [${service.name}](${site.origin}${servicePath(service)}): ${service.intro}`).join('\n')}
 
-## Work
+## Case studies
 
-${work.map(project => `- ${project.name}: ${project.detail}`).join('\n')}
+${site.projects.map(project => `- [${project.name}](${site.origin}${caseStudiesPath}#${project.id}): ${project.blurb}`).join('\n')}
 
 ## Pricing (INR)
 
