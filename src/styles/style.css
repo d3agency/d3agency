@@ -504,11 +504,6 @@ form[aria-busy='true'] .button { cursor: wait; }
   margin-top: var(--space-7);
 }
 
-.form-hint {
-  margin-bottom: var(--space-5);
-  font-size: 0.95rem;
-}
-
 .contact-fields {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -526,6 +521,7 @@ form[aria-busy='true'] .button { cursor: wait; }
 }
 
 .contact-field input,
+.contact-field select,
 .contact-field textarea {
   display: block;
   width: 100%;
@@ -544,6 +540,8 @@ form[aria-busy='true'] .button { cursor: wait; }
   min-height: 8.5rem;
   resize: vertical;
 }
+
+.contact-field option { background: var(--color-paper); }
 
 .contact-field textarea::placeholder {
   color: var(--color-ink);
@@ -704,5 +702,6 @@ html.js-reveal .project[data-reveal] {
 
 @media (prefers-contrast: more) {
   .contact-field input,
+  .contact-field select,
   .contact-field textarea { border-width: 2px; }
 }

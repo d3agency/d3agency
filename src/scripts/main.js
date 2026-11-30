@@ -1,6 +1,23 @@
-import { connectContactForm } from './contact-form.js';
+import { connectContactForm, quoteFormConfig } from './contact-form.js';
 
-connectContactForm(document.querySelector('#contact-form'));
+const questionForm = document.querySelector('#contact-form');
+const quoteForm = document.querySelector('#quote-form');
+const contactOptions = document.querySelector('.contact-options');
+
+connectContactForm(questionForm);
+connectContactForm(quoteForm, quoteFormConfig);
+
+const contactButtons = [...contactOptions.querySelectorAll('button')];
+for (const button of contactButtons) {
+  button.addEventListener('click', () => {
+    for (const option of contactButtons) {
+      const active = option === button;
+      option.setAttribute('aria-pressed', String(active));
+      document.getElementById(option.getAttribute('aria-controls')).hidden = !active;
+    }
+  });
+}
+contactOptions.hidden = false;
 
 if ('IntersectionObserver' in window) {
   // Hiding happens only once this script runs, so crawlers and no-JS visitors see all content.

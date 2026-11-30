@@ -45,7 +45,7 @@ export const site = {
     process: { title: 'How a project moves', sub: 'Four moves, from first call to launch. Nothing gets built before we agree the scope.' },
     pricing: { title: 'What it costs', sub: 'Prices in Indian rupees. Every project gets a written estimate after the scoping call, before work starts.' },
     faq: { title: 'Before we start' },
-    contact: { title: 'Tell us about your project', hint: 'Share what you need, your target launch date and any budget range you have in mind.' },
+    contact: { title: 'Get in touch' },
   },
   pricing: [
     { name: 'Small web app MVP', service: 'mvp-development', price: '₹50,000 to ₹1,00,000', minPrice: 50000, maxPrice: 100000, detail: 'For a first release around one core workflow. The final figure depends on your requirements: users, screens and integrations.' },

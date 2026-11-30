@@ -1,6 +1,23 @@
-const endpoint = 'https://d3crm.tech/api/v1/forms/contact-form-ce9edd40/submissions';
-const formKey = 'd3f_rOWnwVkygDfm90VdufjWN6UeaKLLebrM';
-const fieldIds = ['name', 'email', 'message'];
+const questionForm = {
+  endpoint: 'https://d3crm.tech/api/v1/forms/contact-form-ce9edd40/submissions',
+  formKey: 'd3f_rOWnwVkygDfm90VdufjWN6UeaKLLebrM',
+  fieldIds: ['name', 'email', 'message'],
+  submission: 'message',
+};
+
+export const quoteFormConfig = {
+  endpoint: 'https://d3crm.tech/api/v1/forms/get-a-quote-2d8dfb18/submissions',
+  formKey: 'd3f_n4DN3Od9cFyn5i_VFxhTmOqDEXcYbbVb',
+  fieldIds: ['project_type', 'project_brief', 'budget_range', 'launch_timeline', 'name', 'email'],
+  submission: 'quote request',
+};
+
+const requiredMessages = {
+  name: 'Please enter your name.',
+  email: 'Please enter your email address.',
+  message: 'Please enter your question.',
+  project_brief: 'Please tell us what you’d like to build.',
+};
 
 export function submissionContext(page, referrer) {
   const context = {};
@@ -18,10 +35,11 @@ export function submissionContext(page, referrer) {
   return context;
 }
 
-export function connectContactForm(form) {
+export function connectContactForm(form, { endpoint, formKey, fieldIds, submission } = questionForm) {
   const fields = fieldIds.map((id) => form.elements.namedItem(id));
   const honeypot = form.elements.namedItem('_gotcha');
   const button = form.querySelector('button[type="submit"]');
+  const submitLabel = button.textContent;
   const status = form.querySelector('[role="status"]');
   let pending = false;
 
@@ -33,7 +51,7 @@ export function connectContactForm(form) {
 
   function validate(field) {
     let message = '';
-    if (!field.value.trim()) message = field.name === 'message' ? 'Please tell me a little about your idea.' : `Please enter your ${field.name === 'name' ? 'name' : 'email address'}.`;
+    if (!field.value.trim()) message = requiredMessages[field.name] ?? 'Please select an option.';
     else if (field.validity.typeMismatch) message = 'Please enter a valid email address.';
     else if (field.maxLength > 0 && field.value.length > field.maxLength) message = `Please use ${field.maxLength} characters or fewer.`;
     fieldError(field, message);
@@ -66,7 +84,7 @@ export function connectContactForm(form) {
     button.disabled = true;
     button.textContent = 'Sending…';
     form.setAttribute('aria-busy', 'true');
-    status.textContent = 'Sending your message…';
+    status.textContent = `Sending your ${submission}…`;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
@@ -82,7 +100,7 @@ export function connectContactForm(form) {
         if (unchanged) form.reset();
         fields.forEach((field) => fieldError(field));
         status.dataset.state = 'success';
-        status.textContent = unchanged ? 'Thanks! Your message is sent. I’ll be in touch.' : 'Thanks! Your message is sent. Your newer edits are still here.';
+        status.textContent = unchanged ? `Thanks! We received your ${submission}.` : `Thanks! We received your ${submission}. Your newer edits are still here.`;
       } else if (response.status === 422) {
         const body = await response.json().catch(() => ({}));
         let firstInvalid;
@@ -94,15 +112,15 @@ export function connectContactForm(form) {
           }
         }
         status.dataset.state = 'error';
-        status.textContent = firstInvalid ? 'Please check the highlighted fields and send again.' : 'Your message couldn’t be accepted. Please check your details and try again, or email me below.';
-        firstInvalid?.focus();
+        status.textContent = firstInvalid ? 'Please check the highlighted fields and send again.' : `Your ${submission} couldn’t be accepted. Please check your details and try again, or email us below.`;
+        if (!form.hidden) firstInvalid?.focus();
       } else {
         status.dataset.state = 'error';
         status.textContent = [401, 403, 404].includes(response.status)
           ? 'This form is temporarily unavailable. Please email us at contact@d3tech.agency.'
           : response.status === 429
             ? 'Too many attempts. Please wait a minute before trying again.'
-            : 'Your message couldn’t be sent. Please try again, or email us at contact@d3tech.agency.';
+            : `Your ${submission} couldn’t be sent. Please try again, or email us at contact@d3tech.agency.`;
       }
     } catch {
       status.dataset.state = 'error';
@@ -113,7 +131,7 @@ export function connectContactForm(form) {
       clearTimeout(timeout);
       pending = false;
       button.disabled = false;
-      button.textContent = 'Send message';
+      button.textContent = submitLabel;
       form.removeAttribute('aria-busy');
     }
   });

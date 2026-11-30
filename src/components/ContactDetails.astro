@@ -1,0 +1,13 @@
+---
+const { prefix } = Astro.props;
+---
+<div class="contact-field">
+  <label for={`${prefix}-name`}>Full name</label>
+  <input id={`${prefix}-name`} name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby={`${prefix}-name-error`}>
+  <p class="field-error" id={`${prefix}-name-error`}></p>
+</div>
+<div class="contact-field">
+  <label for={`${prefix}-email`}>Email address</label>
+  <input id={`${prefix}-email`} name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required aria-describedby={`${prefix}-email-error`}>
+  <p class="field-error" id={`${prefix}-email-error`}></p>
+</div>
