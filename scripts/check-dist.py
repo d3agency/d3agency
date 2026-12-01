@@ -142,14 +142,18 @@ bots = ('OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-U
         'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot')
 for bot in bots:
     assert f'User-agent: {bot}\nAllow: /' in robots, f'{bot} must be allowed'
-assert 'Why is it called D3 Agency?' in llms and 'a studio for founders' in llms
+assert 'Why is it called d3tech?' in llms and 'a studio for founders' in llms
 assert 'one-person' not in llms.lower() and 'one-person' not in (root / 'index.html').read_text().lower()
 for file in root.rglob('*'):
     if file.suffix in {'.html', '.txt', '.xml', '.css', '.js'}:
         assert '@gmail' not in file.read_text(), f'Personal address found in {file}'
 for path, page in pages.items():
     html = (root / path.lstrip('/') / 'index.html').read_text()
-    assert '<noscript>' in html and 'loading="lazy"' in html and 'width="1800" height="1005"' in html, path
+    assert '<noscript>' in html, path
+    for tag, attrs in page.tags:
+        if tag == 'img':
+            assert int(attrs.get('width', 0)) > 0 and int(attrs.get('height', 0)) > 0, (path, attrs)
+            assert attrs.get('loading') == 'lazy' or attrs.get('fetchpriority') == 'high', (path, attrs)
     assert 'href="/font-5.ttf"' in html and 'href="/font-0.ttf"' in html, f'{path}: font preloads'
     assert 'theme-color' in html and 'apple-touch-icon' in html, path
 print(f'Verified {len(pages)} built pages, custom 404, service schema, enquiry paths, sharing metadata and crawl files.')

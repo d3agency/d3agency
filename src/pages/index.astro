@@ -10,9 +10,10 @@ import FAQ from '../components/FAQ.astro';
 ---
 <Layout page={site} path="/">
 <Hero />
-<ServiceList />
 <Work />
+<ServiceList />
 <Process />
 <Pricing />
 <FAQ />
+<aside class="studio-note wrap" id="why-d3"><h2>Why “{site.brandName}”?</h2><p>{site.nameStory}</p></aside>
 </Layout>

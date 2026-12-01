@@ -4,7 +4,7 @@ import { buildDate, home } from './seo.js';
 const qa = questions => questions.map(({ question, answer }) => `### ${question}\n\n${answer}`).join('\n\n');
 
 export function llmsText() {
-  return `# ${site.name}
+  return `# ${site.brandName}
 
 > ${site.definition}
 
@@ -12,8 +12,8 @@ ${site.slogan} ${site.nameStory}
 
 Website: ${home}
 Contact: ${site.email} or the enquiry form at ${home}#contact
-Founder: Dhruv. D3 Agency designs, builds and launches every project as a studio.
-Alternate names: D3, D3 Tech, d3tech.
+Founder: Dhruv. ${site.brandName} designs, builds and launches every project as a studio.
+Alternate names: D3, D3 Tech, D3 Agency.
 
 ## Services
 

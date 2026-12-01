@@ -3,10 +3,15 @@ import { site } from '../data/site.js';
 import ContactForm from './ContactForm.astro';
 ---
 <footer class="ground" id="contact" aria-labelledby="contact-title">
-<div class="wrap ground-copy">
-<h2 id="contact-title">{site.sections.contact.title}</h2>
-<ContactForm />
-<p class="contact-alternative">Prefer email? <a href={`mailto:${site.email}`}>{site.email}</a></p>
-</div>
-<img class="ground-plate" src="/plates/desert.webp" srcset="/plates/desert-900.webp 900w, /plates/desert.webp 1800w" sizes="100vw" width="1800" height="1005" alt="Cracked chess pieces half-buried in coral sand under a cobalt sky." loading="lazy" decoding="async">
+  <div class="wrap ground-copy">
+    <div class="ground-intro">
+      <h2 id="contact-title">{site.sections.contact.title}</h2>
+      <p class="contact-alternative">Prefer email? <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <div class="ground-form"><ContactForm /></div>
+  </div>
+  <div class="wrap ground-bottom">
+    <span class="logo" aria-hidden="true"><span class="logo-mark">{site.brandName}</span></span>
+    <p class="contact-alternative">Follow our work on Google: <a href={`https://www.google.com/preferences/source?q=${new URL(site.origin).hostname}`} rel="noopener" target="_blank">add {site.brandName} as a preferred source</a></p>
+  </div>
 </footer>

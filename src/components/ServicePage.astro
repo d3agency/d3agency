@@ -1,41 +1,54 @@
 ---
-import { caseStudiesPath, site, servicePath } from '../data/site.js';
+import { site, servicePath } from '../data/site.js';
 import { planFor } from '../lib/seo.js';
 import Layout from '../layouts/Layout.astro';
 import FAQList from './FAQList.astro';
+import ProjectImage from './ProjectImage.astro';
+import ServiceExamples from './ServiceExamples.astro';
 
 const { service } = Astro.props;
 const plan = planFor(service);
+const sample = site.projects.find(project => project.id === service.work[0].id);
 ---
 <Layout page={service} service={service} path={servicePath(service)}>
-<section class="hero" aria-labelledby="hero-title">
+<div class="service-page">
+<section class="hero service-hero" aria-labelledby="hero-title">
 <div class="wrap">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{service.name}</span></nav>
+<div class="service-hero-grid"><div>
 <h1 id="hero-title">{service.heading}</h1>
 <p class="lede">{service.intro}</p>
 {plan && <p class="price-tag"><span>{plan.name}</span> {plan.price}</p>}
-<a class="button" href="#contact">Discuss your project</a>
+<a class="button" href="#contact">Discuss your project <span aria-hidden="true">↗</span></a>
+</div>
+<figure class="service-hero-sample">
+<ProjectImage id={sample.id} name={sample.name} eager />
+<figcaption>{sample.name}</figcaption>
+</figure>
+</div>
 </div>
 </section>
-<section class="section"><div class="wrap">
-<h2>What’s included when D3 Agency builds {service.topic}?</h2>
-<p class="service-note">{service.when}</p>
+{service.enquirySteps && <ServiceExamples service={service} />}
+<section class="section service-scope"><div class="wrap panel-grid">
+<h2>{service.enquirySteps ? 'What’s included in a new website or redesign?' : `What’s included when ${site.brandName} builds ${service.topic}?`}</h2>
+<div><p class="service-note">{service.when}</p>
 <ul class="scope-list">
 {service.deliverables.map(item => <li>{item}</li>)}
 </ul>
+</div></div></section>
+{service.enquirySteps ? (
+<section class="section service-next"><div class="wrap panel-grid">
+<h2>What happens after you enquire?</h2>
+<p class="service-note">{service.enquirySteps}</p>
 </div></section>
-<section class="section"><div class="wrap">
-<h2>Where has D3 Agency done this before?</h2>
-<dl class="answer-list">
-{service.work.map(project => <div><dt><a class="text-link" href={`${caseStudiesPath}#${project.id}`}>{project.name}</a></dt><dd>{project.detail}</dd></div>)}
-</dl>
-</div></section>
-<section class="section"><div class="wrap">
+) : <ServiceExamples service={service} />}
+<section class="section service-faq"><div class="wrap panel-grid">
 <h2>Questions about {service.topic}</h2>
 <FAQList questions={service.faqs} />
 </div></section>
-<section class="section"><div class="wrap">
+<section class="section service-related"><div class="wrap panel-grid">
 <h2>Other services</h2>
 <ul class="related-services">{site.services.filter(other => other !== service).map(other => <li><a class="text-link" href={servicePath(other)}>{other.name}</a></li>)}</ul>
 </div></section>
+</div>
 </Layout>

@@ -13,7 +13,7 @@ npm run check    # verifies dist/ (run after build)
 
 Node 22.23.4 or newer is required.
 
-Deploy the generated `dist/` directory to any static host. The project enquiry form sends messages to D3CRM and includes a direct email link. Project links open the client sites and D3CRM.
+Deploy the generated `dist/` directory to any static host. The project enquiry form sends messages to D3CRM and includes a direct email link. The client project cards link to their case studies and include secondary links to the live sites.
 
 ## Contact form
 

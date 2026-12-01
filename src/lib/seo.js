@@ -1,7 +1,7 @@
 import { site, servicePath } from '../data/site.js';
 
 export const home = `${site.origin}/`;
-export const ogImage = { url: `${site.origin}/og/home.png`, width: 1200, height: 630, type: 'image/png', alt: 'D3 Agency. Websites, web apps and automation for founders and businesses.' };
+export const ogImage = { url: `${site.origin}/og/home.png`, width: 1200, height: 630, type: 'image/png', alt: 'd3tech. Websites, web apps, and CRM automation. A yellow d3 square on a cobalt chess diagram.' };
 // One date for every page and crawl file in a build.
 export const buildDate = new Date().toISOString().slice(0, 10);
 

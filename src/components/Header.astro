@@ -1,13 +1,13 @@
 ---
-import { caseStudiesPath } from '../data/site.js';
+import { caseStudiesPath, site } from '../data/site.js';
 
 const { path, contactHref } = Astro.props;
 const prefix = path === '/' ? '' : '/';
 ---
 <header class="mast">
 <div class="wrap mast-bar">
-<a class="logo" href="/" aria-label="D3 Agency home"><span class="logo-mark">D3</span><span class="logo-word">Agency</span></a>
-<nav aria-label="Main navigation"><a href={`${prefix}#services`}>Services</a><a href={caseStudiesPath} aria-current={path === caseStudiesPath ? 'page' : undefined}>Case studies</a><a href={`${prefix}#process`}>Process</a><a href={`${prefix}#pricing`}>Pricing</a><a href={contactHref}>Contact</a></nav>
+<a class="logo" href="/" aria-label={`${site.brandName} home`}><span class="logo-mark">{site.brandName}</span></a>
+<nav aria-label="Main navigation"><a href={`${prefix}#services`}>Services</a><a href={caseStudiesPath} aria-current={path === caseStudiesPath ? 'page' : undefined}>Case studies</a><a href={`${prefix}#process`}>Process</a><a href={`${prefix}#pricing`}>Pricing</a><a class="mast-contact" href={contactHref}>Contact <span aria-hidden="true">↗</span></a></nav>
 </div>
 </header>
 
