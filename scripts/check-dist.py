@@ -12,7 +12,8 @@ root = Path('dist')
 origin = 'https://d3tech.agency'
 service_paths = {'/services/website-design/', '/services/mvp-development/', '/services/crm-automation/'}
 case_studies = '/case-studies/'
-paths = {'/', case_studies} | service_paths
+local_services = '/software-development-mahemdavad-ahmedabad/'
+paths = {'/', case_studies, local_services} | service_paths
 
 
 class Page(HTMLParser):
@@ -45,7 +46,11 @@ class Page(HTMLParser):
 pages = {path: Page((root / path.lstrip('/') / 'index.html').read_text()) for path in paths}
 titles = set()
 descriptions = set()
+image_urls = set()
+image_alts = set()
+image_files = set()
 for path, page in pages.items():
+    html = (root / path.lstrip('/') / 'index.html').read_text()
     assert len(page.ids) == len(set(page.ids)), f'Duplicate IDs: {path}'
     assert sum(tag == 'h1' for tag, _ in page.tags) == 1, path
     metas = {attrs.get('property', attrs.get('name')): attrs.get('content')
@@ -55,18 +60,30 @@ for path, page in pages.items():
     assert canonical == [url], path
     assert metas['og:url'] == url
     assert metas['twitter:card'] == 'summary_large_image'
+    assert metas['og:type'] == 'website'
     assert metas['og:site_name'] == 'D3 Agency'
+    assert metas['og:locale'] == 'en_IN'
     assert 'noindex' not in metas['robots']
     assert 90 <= len(metas['description']) <= 180, (path, len(metas['description']))
     assert metas['description'] not in descriptions, path
     descriptions.add(metas['description'])
     assert metas['og:title'] not in titles, path
     titles.add(metas['og:title'])
-    assert metas['og:image'] == metas['twitter:image']
+    assert [unescape(title) for title in re.findall(r'<title>([^<]*)</title>', html)] == [metas['og:title']], path
+    assert metas['og:title'] == metas['twitter:title'], path
+    assert metas['og:description'] == metas['twitter:description'] == metas['description'], path
+    assert metas['og:image'] == metas['twitter:image'] and metas['og:image'] not in image_urls, path
+    image_urls.add(metas['og:image'])
+    assert metas['og:image:alt'] == metas['twitter:image:alt'] and metas['og:image:alt'].strip(), path
+    assert metas['og:image:alt'] not in image_alts, path
+    image_alts.add(metas['og:image:alt'])
     image = urlparse(metas['og:image'])
     assert f'{image.scheme}://{image.netloc}' == origin
     data = (root / image.path.lstrip('/')).read_bytes()
-    assert data[:8] == b'\x89PNG\r\n\x1a\n' and struct.unpack('>II', data[16:24]) == (1200, 630)
+    assert metas['og:image:type'] == 'image/png' and data[:8] == b'\x89PNG\r\n\x1a\n', path
+    assert (int(metas['og:image:width']), int(metas['og:image:height'])) == struct.unpack('>II', data[16:24]) == (1200, 630), path
+    assert data not in image_files, path
+    image_files.add(data)
 
     assert len(page.jsons) == 1
     graph = page.jsons[0]['@graph']
@@ -76,6 +93,7 @@ for path, page in pages.items():
     webpage = next(item for item in graph if item['@type'] == 'WebPage')
     assert webpage['url'] == url
     assert webpage['name'] == metas['og:title'] and webpage['description'] == metas['description']
+    assert webpage['primaryImageOfPage']['url'] == metas['og:image'], path
     services = [item for item in graph if item['@type'] == 'Service']
     if path == '/':
         assert {item['url'] for item in services} == {origin + p for p in service_paths}
@@ -89,9 +107,13 @@ for path, page in pages.items():
         assert not services and all(item['@type'] != 'FAQPage' for item in graph), path
         articles = {attrs.get('id') for tag, attrs in page.tags if tag == 'article'}
         assert articles == {'elevora', 'mankrruuti', 'd3crm'}, path
+    elif path == local_services:
+        organization = next(item for item in graph if item['@type'] == 'Organization')
+        assert {area['name'] for area in organization['areaServed']} == {'Mahemdavad', 'Ahmedabad'}
+        assert all(area['containedInPlace']['name'] == 'Gujarat' for area in organization['areaServed'])
     else:
         faq = next(item for item in graph if item['@type'] == 'FAQPage')
-        visible = [unescape(q) for q in re.findall(r'<dt>([^<]*)</dt>', (root / path.lstrip('/') / 'index.html').read_text())]
+        visible = [unescape(q) for q in re.findall(r'<dt>([^<]*)</dt>', html)]
         assert [item['name'] for item in faq['mainEntity']] == visible, (path, 'FAQPage must mirror visible questions')
         assert any(tag == 'dl' and 'answer-list' in attrs.get('class', '').split()
                    for tag, attrs in page.tags), path
@@ -101,6 +123,10 @@ for path, page in pages.items():
     assert '#contact' in links and 'contact-form' in page.ids, path
     assert 'mailto:contact@d3tech.agency' in links, path
     assert case_studies in links, path
+    if path == '/':
+        assert local_services in links, path
+    if path == local_services:
+        assert f'{case_studies}#mankrruuti' in links and '/#pricing' in links, path
     if path != case_studies:
         assert service_paths - {path} <= links, path
     for tag, attrs in page.tags:

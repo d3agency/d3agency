@@ -2,16 +2,17 @@
 import '../styles/style.css';
 import '../styles/drawing-board.css';
 import { site } from '../data/site.js';
-import { ogImage, structuredData } from '../lib/seo.js';
+import { socialImage, structuredData } from '../lib/seo.js';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 const { page, service, path, notFound = false } = Astro.props;
 const url = `${site.origin}${path}`;
-const jsonLd = notFound ? undefined : structuredData(page, url, service);
+const ogImage = notFound ? undefined : socialImage(page.socialImage);
+const jsonLd = ogImage && structuredData(page, url, service, ogImage);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,10 +20,11 @@ const jsonLd = notFound ? undefined : structuredData(page, url, service);
 <title>{page.title}</title>
 <meta name="description" content={page.description}>
 <meta name="robots" content={notFound ? 'noindex, follow' : 'index, follow, max-image-preview:large'}>
-{!notFound && <Fragment>
+{ogImage && <Fragment>
 <link rel="canonical" href={url}>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content={site.name}>
+<meta property="og:locale" content="en_IN">
 <meta property="og:url" content={url}>
 <meta property="og:title" content={page.title}>
 <meta property="og:description" content={page.description}>

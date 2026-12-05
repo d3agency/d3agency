@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site.js';
+import { localServices, site } from '../data/site.js';
 import ContactForm from './ContactForm.astro';
 ---
 <footer class="ground" id="contact" aria-labelledby="contact-title">
@@ -12,6 +12,7 @@ import ContactForm from './ContactForm.astro';
   </div>
   <div class="wrap ground-bottom">
     <span class="logo" aria-hidden="true"><span class="logo-mark">{site.brandName}</span></span>
+    <p class="contact-alternative"><a href={localServices.path}>{localServices.heading}</a></p>
     <p class="contact-alternative">Follow our work on Google: <a href={`https://www.google.com/preferences/source?q=${new URL(site.origin).hostname}`} rel="noopener" target="_blank">add {site.brandName} as a preferred source</a></p>
   </div>
 </footer>

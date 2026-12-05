@@ -35,10 +35,10 @@ Inputs use native browser editing and autocomplete. Name and message are limited
 - `src/layouts/Layout.astro` renders the head metadata, JSON-LD and shared chrome. `src/lib/seo.js` builds the schema graph and the build date used for `dateModified` and sitemap `lastmod`.
 - `src/components/` holds the section components. `src/styles/style.css` is imported once by the layout.
 - `src/scripts/` holds the contact form module and the scroll reveal, bundled by Astro as one small client script.
-- `public/` holds assets served at fixed URLs: fonts, images and the Open Graph PNG.
+- `public/` holds assets served at fixed URLs: fonts, images and Open Graph cards.
 
 ## Search metadata and crawler files
 
-The canonical origin is `https://d3tech.agency`. The sitemap, robots file and `llms.txt` (with `llm.txt` as an identical copy) are generated from `src/data/site.js` at build time, so they never drift from the pages. The structured data describes the studio, its services and breadcrumbs, and the FAQ schema mirrors the visible questions. Open Graph and Twitter previews use the checked-in 1200x630 PNG.
+The canonical origin is `https://d3tech.agency`. The sitemap, robots file and `llms.txt` (with `llm.txt` as an identical copy) are generated from `src/data/site.js` at build time, so they never drift from the pages. The structured data describes the studio, its services and breadcrumbs, and the FAQ schema mirrors the visible questions. Each indexable page has its own 1200×630 PNG for Open Graph and X previews. On macOS, run `swift scripts/generate-social-images.swift --cards` to regenerate the interior page cards.
 
 Run `npm test`, `npm run build` and `npm run check`. The check reads `dist/` and verifies canonical URLs, structured data, FAQ mirroring, sitemap lastmod, crawler allowances, the enquiry paths, image dimensions, duplicate IDs and internal links. See `deploy/README.md` for production and Search Console checks.

@@ -1,4 +1,4 @@
-import { caseStudiesPath, site, servicePath } from '../data/site.js';
+import { caseStudiesPath, localServices, site, servicePath } from '../data/site.js';
 import { buildDate, home } from './seo.js';
 
 const qa = questions => questions.map(({ question, answer }) => `### ${question}\n\n${answer}`).join('\n\n');
@@ -18,6 +18,8 @@ Alternate names: D3, D3 Tech, D3 Agency.
 ## Services
 
 ${site.services.map(service => `- [${service.name}](${site.origin}${servicePath(service)}): ${service.intro}`).join('\n')}
+
+[${localServices.heading}](${site.origin}${localServices.path})
 
 ## Case studies
 
