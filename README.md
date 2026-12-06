@@ -13,11 +13,11 @@ npm run check    # verifies dist/ (run after build)
 
 Node 22.23.4 or newer is required.
 
-Deploy the generated `dist/` directory to any static host. The project enquiry form sends messages to D3CRM and includes a direct email link. The client project cards link to their case studies and include secondary links to the live sites.
+Deploy the generated `dist/` directory to any static host. The project enquiry form sends messages to D3CRM and includes a direct email link. The homepage links to each case study, where visitors can open the live project.
 
 ## Contact form
 
-“Discuss your project” scrolls to the contact form on the current page. It submits `name`, `email`, `message`, `_gotcha`, and the permitted `_context` metadata directly to the existing d3CRM form. Its browser key is publishable. The CRM schema and origin settings are unchanged.
+Use Contact to reach the enquiry forms. The general enquiry form submits `name`, `email`, `message`, `_gotcha`, and the permitted `_context` metadata directly to the existing d3CRM form. Its browser key is publishable. The CRM schema and origin settings are unchanged.
 
 Inputs use native browser editing and autocomplete. Name and message are limited to 120 and 3000 characters. Errors appear beside the fields and the status is announced to assistive technology. Submission disables only the send button; errors preserve the draft, and edits made while sending survive a successful response. No cookies or storage are used for attribution.
 
@@ -34,7 +34,7 @@ Inputs use native browser editing and autocomplete. Name and message are limited
 - `src/pages/` holds the homepage, the service page route (`services/[slug]`) and the generated `robots.txt`, `sitemap.xml`, `llms.txt` and `llm.txt` endpoints.
 - `src/layouts/Layout.astro` renders the head metadata, JSON-LD and shared chrome. `src/lib/seo.js` builds the schema graph and the build date used for `dateModified` and sitemap `lastmod`.
 - `src/components/` holds the section components. `src/styles/style.css` is imported once by the layout.
-- `src/scripts/` holds the contact form module and the scroll reveal, bundled by Astro as one small client script.
+- `src/scripts/` holds the contact and quote form logic, bundled by Astro as one small client script.
 - `public/` holds assets served at fixed URLs: fonts, images and Open Graph cards.
 
 ## Search metadata and crawler files

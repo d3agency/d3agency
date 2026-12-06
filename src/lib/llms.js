@@ -8,11 +8,9 @@ export function llmsText() {
 
 > ${site.definition}
 
-${site.slogan} ${site.nameStory}
-
 Website: ${home}
 Contact: ${site.email} or the enquiry form at ${home}#contact
-Founder: Dhruv. ${site.brandName} designs, builds and launches every project as a studio.
+Founder: Dhruv.
 Alternate names: D3, D3 Tech, D3 Agency.
 
 ## Services
@@ -31,7 +29,7 @@ ${site.pricing.map(plan => `- ${plan.name}: ${plan.price}. ${plan.detail}`).join
 
 ## How a project works
 
-${site.process.map(({ name, detail }, index) => `${index + 1}. ${name}: ${detail}`).join('\n')}
+${site.projectProcess}
 
 ## Questions
 

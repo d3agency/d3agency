@@ -1,6 +1,5 @@
 ---
 import '../styles/style.css';
-import '../styles/drawing-board.css';
 import { site } from '../data/site.js';
 import { socialImage, structuredData } from '../lib/seo.js';
 import Header from '../components/Header.astro';
@@ -16,7 +15,7 @@ const jsonLd = ogImage && structuredData(page, url, service, ogImage);
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#073998">
+<meta name="theme-color" content="#ffffff">
 <title>{page.title}</title>
 <meta name="description" content={page.description}>
 <meta name="robots" content={notFound ? 'noindex, follow' : 'index, follow, max-image-preview:large'}>
@@ -42,14 +41,11 @@ const jsonLd = ogImage && structuredData(page, url, service, ogImage);
 </Fragment>}
 <link rel="icon" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/font-5.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="/font-0.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/fonts.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <Header path={path} contactHref={notFound ? '/#contact' : '#contact'} />
-<main id="main">
+<main class="wrap" id="main">
 <slot />
 </main>
 {!notFound && <Footer />}

@@ -16,7 +16,7 @@ export const planFor = service => site.pricing.find(plan => plan.service === ser
 
 const organization = {
   '@type': 'Organization', '@id': organizationId, name: site.name, alternateName,
-  description: site.description, slogan: site.slogan, url: home, email: site.email,
+  description: site.description, url: home, email: site.email,
   knowsAbout: ['Website design', 'Web development', 'Web app MVP development', 'CRM integration', 'Lead follow-up automation'],
   logo: { '@type': 'ImageObject', url: `${site.origin}/logo.png`, width: 512, height: 512 },
   founder: { '@type': 'Person', name: 'Dhruv' },

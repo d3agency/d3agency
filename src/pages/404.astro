@@ -3,76 +3,14 @@ import { caseStudiesPath } from '../data/site.js';
 import Layout from '../layouts/Layout.astro';
 
 const page = {
-  title: 'Off the board | D3 Agency',
-  description: 'This page could not be found. Return to D3 Agency or explore our case studies.',
+  title: 'Page not found | D3 Agency',
+  description: 'This page could not be found. Return to D3 Agency or browse our case studies.',
 };
-const squares = Array.from({ length: 64 }, (_, index) => {
-  const rank = 8 - Math.floor(index / 8);
-  const file = 'abcdefgh'[index % 8];
-  return { dark: (rank + index) % 2 === 1, home: file === 'd' && rank === 3 };
-});
 ---
 <Layout page={page} path="/404.html" notFound>
-  <section class="hero wrap lost" aria-labelledby="error-title">
-    <div>
-      <p class="eyebrow">404 / Illegal move</p>
-      <h1 id="error-title">That square is off the board.</h1>
-      <p class="lede">We couldn’t find that page. Head back to the opening or see what we’ve built.</p>
-      <div class="hero-actions">
-        <a class="button" href="/">Back to the opening</a>
-        <a class="text-link" href={caseStudiesPath}>Read our case studies</a>
-      </div>
-    </div>
-
-    <div class="error-board" aria-hidden="true">
-      <div class="board">
-        {squares.map(({ dark, home }) => <span class:list={['sq', { dark, 'home-square': home }]}>{home && 'd3'}</span>)}
-      </div>
-      <div class="off-board"><span>d0</span></div>
-    </div>
+  <section class="intro" aria-labelledby="error-title">
+    <h1 id="error-title">Page not found</h1>
+    <p>The link may be out of date.</p>
+    <p class="links"><a href="/">Go to the homepage</a><a href={caseStudiesPath}>See our work</a></p>
   </section>
 </Layout>
-
-<style>
-  .lost {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
-    align-items: center;
-    gap: var(--space-7);
-    padding-block: var(--space-8);
-  }
-
-  .lost h1 { max-width: 13ch; }
-
-  .error-board { width: min(100%, 21rem); }
-
-  .home-square,
-  .off-board span {
-    display: grid;
-    place-items: center;
-    font: 400 1.1rem/1 var(--font-display);
-  }
-
-  .board .home-square {
-    background: var(--color-accent);
-    color: var(--color-paper);
-  }
-
-  .off-board {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    padding: var(--space-3) 1px 0;
-  }
-
-  .off-board span {
-    grid-column: 4;
-    aspect-ratio: 1;
-    border: 1px dashed var(--color-accent);
-    color: var(--color-accent);
-  }
-
-  @media (max-width: 800px) {
-    .lost { grid-template-columns: 1fr; padding-block: var(--space-6) var(--space-7); }
-    .error-board { width: min(100%, 16rem); }
-  }
-</style>

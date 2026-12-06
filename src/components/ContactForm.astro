@@ -12,7 +12,7 @@ import QuoteForm from './QuoteForm.astro';
     <ContactDetails prefix="contact" />
     <div class="contact-field contact-message">
       <label for="contact-message">Message</label>
-      <textarea id="contact-message" name="message" rows="4" required maxlength="3000" placeholder="What would you like to ask us?" aria-describedby="contact-message-error"></textarea>
+      <textarea id="contact-message" name="message" rows="4" required maxlength="3000" aria-describedby="contact-message-error"></textarea>
       <p class="field-error" id="contact-message-error"></p>
     </div>
   </div>
@@ -33,6 +33,7 @@ import QuoteForm from './QuoteForm.astro';
     min-height: 2.75rem;
     padding: var(--space-2) var(--space-4);
     border: 1px solid var(--color-accent);
+    border-radius: 0.2rem;
     background: transparent;
     color: var(--color-accent);
     font: inherit;
@@ -43,6 +44,4 @@ import QuoteForm from './QuoteForm.astro';
     background: var(--color-accent);
     color: var(--color-paper);
   }
-
-  .contact-options:not([hidden]) ~ :global(.contact-form) { margin-top: var(--space-5); }
 </style>

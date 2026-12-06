@@ -2,17 +2,14 @@
 import { localServices, site } from '../data/site.js';
 import ContactForm from './ContactForm.astro';
 ---
-<footer class="ground" id="contact" aria-labelledby="contact-title">
-  <div class="wrap ground-copy">
-    <div class="ground-intro">
-      <h2 id="contact-title">{site.sections.contact.title}</h2>
-      <p class="contact-alternative">Prefer email? <a href={`mailto:${site.email}`}>{site.email}</a></p>
-    </div>
-    <div class="ground-form"><ContactForm /></div>
-  </div>
-  <div class="wrap ground-bottom">
-    <span class="logo" aria-hidden="true"><span class="logo-mark">{site.brandName}</span></span>
-    <p class="contact-alternative"><a href={localServices.path}>{localServices.heading}</a></p>
-    <p class="contact-alternative">Follow our work on Google: <a href={`https://www.google.com/preferences/source?q=${new URL(site.origin).hostname}`} rel="noopener" target="_blank">add {site.brandName} as a preferred source</a></p>
+<footer class="wrap" id="contact">
+  <section class="section" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p>Email us at <a href={`mailto:${site.email}`}>{site.email}</a> or use the form below.</p>
+    <ContactForm />
+  </section>
+  <div class="footer-links">
+    <a href={localServices.path}>{localServices.heading}</a>
+    <a href={`https://www.google.com/preferences/source?q=${new URL(site.origin).hostname}`} rel="noopener" target="_blank">Add d3tech as a preferred source on Google</a>
   </div>
 </footer>

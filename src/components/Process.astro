@@ -1,9 +1,0 @@
----
-import { site } from '../data/site.js';
-const { title, sub } = site.sections.process;
----
-<section class="section process-section" id="process" aria-labelledby="process-title"><div class="wrap"><div class="section-heading" data-reveal><h2 id="process-title">{title}</h2><p class="section-sub">{sub}</p></div>
-<ol class="process">
-{site.process.map(({ name, detail }, index) => <li data-reveal><span class="num">{`0${index + 1}`}</span><h3>{name}</h3><p>{detail}</p></li>)}
-</ol>
-</div></section>

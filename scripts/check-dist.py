@@ -180,6 +180,5 @@ for path, page in pages.items():
         if tag == 'img':
             assert int(attrs.get('width', 0)) > 0 and int(attrs.get('height', 0)) > 0, (path, attrs)
             assert attrs.get('loading') == 'lazy' or attrs.get('fetchpriority') == 'high', (path, attrs)
-    assert 'href="/font-5.ttf"' in html and 'href="/font-0.ttf"' in html, f'{path}: font preloads'
     assert 'theme-color' in html and 'apple-touch-icon' in html, path
 print(f'Verified {len(pages)} built pages, custom 404, service schema, enquiry paths, sharing metadata and crawl files.')

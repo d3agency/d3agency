@@ -1,40 +1,11 @@
 ---
-import { site, servicePath } from '../data/site.js';
-
-const files = ['b', 'c', 'd', 'e', 'f'];
-const ranks = [5, 4, 3, 2, 1];
+import { site } from '../data/site.js';
 ---
-<section class="concept-opening drawing-opening" aria-labelledby="hero-title">
-  <div class="wrap drawing-sheet">
-    <div class="drawing-intro">
-      <h1 id="hero-title">{site.headline}</h1>
-      <p class="lede">{site.heroIntro}</p>
-      <a class="button" href="#contact">Discuss your project</a>
-    </div>
-    <figure class="drawing-figure">
-      <div class="drawing-chart" aria-hidden="true">
-        <span></span>
-        {files.map(file => <span class="drawing-coordinate">{file}</span>)}
-        {ranks.map(rank => (
-          <>
-            <span class="drawing-coordinate">{rank}</span>
-            {files.map((file, index) => (
-              <span class:list={['drawing-square', { tinted: (rank + index) % 2, 'move-to': file === 'd' && rank === 3, 'move-from': file === 'd' && rank === 2 }]}>
-                {file === 'd' && rank === 3 && <b>d3</b>}
-              </span>
-            ))}
-          </>
-        ))}
-      </div>
-      <figcaption>Your next move, built.</figcaption>
-    </figure>
-    <nav class="drawing-services" aria-label="Services">
-      {site.services.map(service => (
-        <a href={servicePath(service)}>
-          {service.linkLabel ?? service.name}
-          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.35"/></svg>
-        </a>
-      ))}
-    </nav>
-  </div>
+<section class="intro" aria-labelledby="hero-title">
+  <h1 id="hero-title">{site.headline}</h1>
+  <p>{site.heroIntro}</p>
+  <p class="links">
+    <a href="#work">See our work</a>
+    <a href={`mailto:${site.email}`}>Email us</a>
+  </p>
 </section>

@@ -2,16 +2,14 @@
 import { caseStudiesPath, site } from '../data/site.js';
 
 const { path, contactHref } = Astro.props;
-const prefix = path === '/' ? '' : '/';
+const homePrefix = path === '/' ? '' : '/';
 ---
-<header class="mast">
-<div class="wrap mast-bar">
-<a class="logo" href="/" aria-label={`${site.brandName} home`}><span class="logo-mark">{site.brandName}</span></a>
-<nav aria-label="Main navigation"><a href={`${prefix}#services`}>Services</a><a href={caseStudiesPath} aria-current={path === caseStudiesPath ? 'page' : undefined}>Case studies</a><a href={`${prefix}#process`}>Process</a><a href={`${prefix}#pricing`}>Pricing</a><a class="mast-contact" href={contactHref}>Contact <span aria-hidden="true">↗</span></a></nav>
-</div>
+<header class="wrap mast">
+  <a class="logo" href="/" aria-label={`${site.brandName} home`}>{site.brandName}</a>
+  <nav class="links" aria-label="Main navigation">
+    <a href={caseStudiesPath} aria-current={path === caseStudiesPath ? 'page' : undefined}>Work</a>
+    <a href={`${homePrefix}#services`}>Services</a>
+    <a href={`${homePrefix}#pricing`}>Pricing</a>
+    <a href={contactHref}>Contact</a>
+  </nav>
 </header>
-
-<style>
-  nav { flex-wrap: wrap; }
-  [aria-current='page'] { text-decoration: underline; text-underline-offset: 0.2em; }
-</style>

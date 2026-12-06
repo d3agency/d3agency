@@ -1,6 +1,4 @@
 ---
-const { id, name, eager = false } = Astro.props;
+const { id, name } = Astro.props;
 ---
-<div class:list={['project-media', `media-${id}`]}>
-  <img src={`/work/${id}.jpg`} alt={`${name} website homepage`} width="1240" height="850" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined}>
-</div>
+<img class="project-image" src={`/work/${id}.jpg`} alt={`${name} website homepage`} width="1240" height="850" loading="lazy" decoding="async">

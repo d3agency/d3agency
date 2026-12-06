@@ -2,18 +2,15 @@
 import { site } from '../data/site.js';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
-import ServiceList from '../components/ServiceList.astro';
 import Work from '../components/Work.astro';
-import Process from '../components/Process.astro';
+import ServiceList from '../components/ServiceList.astro';
 import Pricing from '../components/Pricing.astro';
 import FAQ from '../components/FAQ.astro';
 ---
 <Layout page={site} path="/">
-<Hero />
-<Work />
-<ServiceList />
-<Process />
-<Pricing />
-<FAQ />
-<aside class="studio-note wrap" id="why-d3"><h2>Why “{site.brandName}”?</h2><p>{site.nameStory}</p></aside>
+  <Hero />
+  <Work />
+  <ServiceList />
+  <Pricing />
+  <FAQ />
 </Layout>
