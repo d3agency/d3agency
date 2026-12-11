@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { connectContactForm, quoteFormConfig, submissionContext } from '../src/scripts/contact-form.js';
+import { connectContactForm, submissionContext } from '../src/scripts/contact-form.js';
 
 function fixture(configuration) {
   const fieldIds = configuration?.fieldIds ?? ['name', 'email', 'message'];
@@ -87,37 +87,6 @@ test('exact payload, publishable headers, duplicate prevention, and success-only
     assert.equal(view.status.dataset.state, 'success');
     assert.equal(view.button.disabled, false);
   }
-});
-
-test('quote requests require the questionnaire answers and submit them to the quote form only', async () => {
-  const answers = {
-    project_type: 'Web app or MVP',
-    project_brief: 'A customer portal',
-    budget_range: 'Not sure yet',
-    launch_timeline: 'Flexible or no date yet',
-    name: 'Quote test',
-    email: 'quote@example.test',
-  };
-  const view = fixture(quoteFormConfig);
-  for (const [name, value] of Object.entries(answers)) view.fields[name].value = value;
-  view.fields.budget_range.value = '';
-  let calls = 0;
-  globalThis.fetch = async (url, options) => {
-    calls++;
-    assert.equal(url, 'https://d3crm.tech/api/v1/forms/get-a-quote-2d8dfb18/submissions');
-    assert.equal(options.headers['X-Form-Key'], quoteFormConfig.formKey);
-    assert.deepEqual(JSON.parse(options.body), { ...answers, _gotcha: '', _context: { landing_page: window.location.href, utm_source: 'search' } });
-    return { status: 201 };
-  };
-  await view.send();
-  assert.equal(calls, 0);
-  assert.equal(view.fields.budget_range.focused, true);
-  view.fields.budget_range.value = answers.budget_range;
-  await view.send();
-  assert.equal(calls, 1);
-  assert.equal(view.form.resets, 1);
-  assert.match(view.status.textContent, /received your quote request/);
-  assert.equal(view.button.textContent, 'Send quote request');
 });
 
 test('server field errors are accessible, preserve input, and clear without rewriting text', async () => {

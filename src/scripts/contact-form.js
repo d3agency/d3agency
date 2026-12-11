@@ -5,18 +5,10 @@ const questionForm = {
   submission: 'message',
 };
 
-export const quoteFormConfig = {
-  endpoint: 'https://d3crm.tech/api/v1/forms/get-a-quote-2d8dfb18/submissions',
-  formKey: 'd3f_n4DN3Od9cFyn5i_VFxhTmOqDEXcYbbVb',
-  fieldIds: ['project_type', 'project_brief', 'budget_range', 'launch_timeline', 'name', 'email'],
-  submission: 'quote request',
-};
-
 const requiredMessages = {
   name: 'Please enter your name.',
   email: 'Please enter your email address.',
   message: 'Please enter your question.',
-  project_brief: 'Please tell us what you’d like to build.',
 };
 
 export function submissionContext(page, referrer) {

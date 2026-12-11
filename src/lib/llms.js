@@ -9,6 +9,7 @@ export function llmsText() {
 > ${site.definition}
 
 Website: ${home}
+Book a call: ${site.bookingUrl}. On the call we learn about your business and the problem; afterwards we do our homework and send a written proposal.
 Contact: ${site.email} or the enquiry form at ${home}#contact
 Founder: Dhruv.
 Alternate names: D3, D3 Tech, D3 Agency.

@@ -3,13 +3,14 @@ export const site = {
   name: 'D3 Agency',
   brandName: 'd3tech',
   email: 'contact@d3tech.agency',
+  bookingUrl: 'https://cal.com/dhruvdabhi/30min',
   title: 'Custom Websites, Web Apps & CRM Automation | D3 Agency',
   description: 'd3tech designs websites for service businesses, builds first versions of web apps and connects enquiry forms to CRMs.',
   socialImage: { name: 'home', alt: 'd3tech. Custom websites, web apps, and CRM automation. A yellow d3 square on a cobalt chess diagram.' },
   headline: 'We build websites and web apps',
   heroIntro: 'We design websites for service businesses, build first versions of apps, and help teams get website enquiries into their CRM.',
   definition: 'd3tech is a studio for founders and service businesses. We design websites, build web apps and connect website forms to CRMs.',
-  projectProcess: "Tell us what you'd like to build. We'll talk through the details and give you a written estimate before work starts.",
+  projectProcess: "Book a call and tell us about your business and what you need. We'll do our homework afterwards and come back with a written proposal and estimate before any work starts.",
   projects: [
     {
       id: 'elevora', name: 'Elevora Talent Partners', url: 'https://www.elevorapartners.pro/',

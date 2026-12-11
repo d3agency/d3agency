@@ -1,12 +1,6 @@
 ---
 import ContactDetails from './ContactDetails.astro';
-import QuoteForm from './QuoteForm.astro';
 ---
-<div class="contact-options" role="group" aria-label="Contact options" hidden>
-  <button type="button" aria-controls="quote-form" aria-pressed="false">Get a quote</button>
-  <button type="button" aria-controls="contact-form" aria-pressed="true">Ask a question</button>
-</div>
-<QuoteForm />
 <form class="contact-form" id="contact-form" aria-label="Ask a question">
   <div class="contact-fields">
     <ContactDetails prefix="contact" />
@@ -21,27 +15,3 @@ import QuoteForm from './QuoteForm.astro';
   <noscript><p>Please enable JavaScript to use the form, or email us at contact@d3tech.agency.</p></noscript>
 </form>
 
-<style>
-  .contact-options:not([hidden]) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-top: var(--space-5);
-  }
-
-  .contact-options button {
-    min-height: 2.75rem;
-    padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--color-accent);
-    border-radius: 0.2rem;
-    background: transparent;
-    color: var(--color-accent);
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .contact-options button[aria-pressed='true'] {
-    background: var(--color-accent);
-    color: var(--color-paper);
-  }
-</style>

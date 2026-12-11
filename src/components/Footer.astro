@@ -5,7 +5,21 @@ import ContactForm from './ContactForm.astro';
 <footer class="wrap" id="contact">
   <section class="section" aria-labelledby="contact-title">
     <h2 id="contact-title">Contact</h2>
-    <p>Email us at <a href={`mailto:${site.email}`}>{site.email}</a> or use the form below.</p>
+
+    <section class="book-call" id="book-call" aria-labelledby="book-call-title">
+      <h3 id="book-call-title">Book a call</h3>
+      <p>The best way to start is a 30-minute video call. Pick a time that suits you.</p>
+      <ol class="call-steps">
+        <li><strong>On the call, we listen.</strong> Tell us about your business and the problem you want to solve, or what you'd like to build. We'll ask how things work today, who's involved and what's getting in the way.</li>
+        <li><strong>After the call, we do our homework.</strong> We look into your business, your current setup and the options, so the plan fits how you actually work.</li>
+        <li><strong>Then we propose a solution.</strong> You get a written proposal: what we'd build, how long it will take and what it will cost.</li>
+      </ol>
+      <p>There's no pitch on the call and no obligation afterwards.</p>
+      <p><a class="button" href={site.bookingUrl} target="_blank" rel="noopener">Book a 30-minute call</a></p>
+    </section>
+
+    <h3 id="question-title">Just have a question?</h3>
+    <p>Email us at <a href={`mailto:${site.email}`}>{site.email}</a> or send a message below.</p>
     <ContactForm />
   </section>
   <div class="footer-links">
@@ -13,3 +27,10 @@ import ContactForm from './ContactForm.astro';
     <a href={`https://www.google.com/preferences/source?q=${new URL(site.origin).hostname}`} rel="noopener" target="_blank">Add d3tech as a preferred source on Google</a>
   </div>
 </footer>
+
+<style>
+  .book-call { max-width: 40rem; margin-block: var(--space-5) var(--space-6); }
+  .call-steps { display: grid; gap: var(--space-3); padding-inline-start: 1.25rem; }
+  .book-call .button { display: inline-flex; align-items: center; text-decoration: none; }
+  .book-call .button:hover { text-decoration: underline; }
+</style>
