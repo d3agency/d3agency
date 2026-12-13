@@ -1,15 +1,26 @@
+import { execSync } from 'node:child_process';
 import { localServices, site, servicePath } from '../data/site.js';
 
 export const home = `${site.origin}/`;
 export function socialImage({ name, alt }) {
   return { url: `${site.origin}/og/${name}.png`, width: 1200, height: 630, type: 'image/png', alt };
 }
-// One date for every page and crawl file in a build.
-export const buildDate = new Date().toISOString().slice(0, 10);
+// One date for every page and crawl file in a build. It is the date of the last
+// commit that touched the site's content, so a redeploy without changes does not
+// tell crawlers that every page changed. Falls back to today outside a git checkout.
+function lastContentCommit() {
+  try {
+    const date = execSync('git log -1 --format=%cs -- src public', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+  } catch {
+    return null;
+  }
+}
+export const buildDate = lastContentCommit() ?? new Date().toISOString().slice(0, 10);
 
 const organizationId = `${home}#organization`;
 const websiteId = `${home}#website`;
-const alternateName = ['D3', 'D3 Tech', 'd3tech', 'D3 Tech Agency'];
+const alternateName = ['D3 Agency', 'D3', 'D3 Tech', 'D3 Tech Agency'];
 
 export const serviceUrl = service => `${site.origin}${servicePath(service)}`;
 export const planFor = service => site.pricing.find(plan => plan.service === service.slug);

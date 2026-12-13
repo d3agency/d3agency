@@ -1,11 +1,11 @@
 export const site = {
   origin: 'https://d3tech.agency',
-  name: 'D3 Agency',
+  name: 'd3tech',
   brandName: 'd3tech',
   email: 'contact@d3tech.agency',
   bookingUrl: 'https://cal.com/dhruvdabhi/30min',
-  title: 'Custom Websites, Web Apps & CRM Automation | D3 Agency',
-  description: 'd3tech designs websites for service businesses, builds first versions of web apps and connects enquiry forms to CRMs.',
+  title: 'd3tech | Custom Websites, Web Apps & CRM Automation',
+  description: 'd3tech is a studio in Gujarat, India. We design websites for service businesses, build first versions of web apps and connect enquiry forms to CRMs.',
   socialImage: { name: 'home', alt: 'd3tech. Custom websites, web apps, and CRM automation. A yellow d3 square on a cobalt chess diagram.' },
   headline: 'We build websites and web apps',
   heroIntro: 'We design websites for service businesses, build first versions of apps, and help teams get website enquiries into their CRM.',
@@ -40,7 +40,7 @@ export const site = {
     {
       slug: 'website-design',
       name: 'Website design and development',
-      title: 'Custom Website Design for Service Businesses | D3 Agency',
+      title: 'Custom Website Design for Service Businesses | d3tech',
       heading: 'Custom websites for service businesses',
       description: 'We design and build websites for service businesses. Show your work and send customer enquiries to WhatsApp or your CRM.',
       socialImage: { name: 'website-design', alt: 'd3tech. Website design and development. A yellow path connects three squares on a cobalt grid.' },
@@ -64,7 +64,7 @@ export const site = {
     {
       slug: 'mvp-development',
       name: 'Web apps and MVP development',
-      title: 'Web App & MVP Development for Founders | D3 Agency',
+      title: 'Web App & MVP Development for Founders | d3tech',
       heading: 'Web apps and MVP development',
       description: "We build first versions of web apps, customer portals and internal tools. See what's included and what a small app costs.",
       socialImage: { name: 'mvp-development', alt: 'd3tech. Web apps and MVP development. A stepped yellow path crosses a cobalt grid.' },
@@ -88,7 +88,7 @@ export const site = {
     {
       slug: 'crm-automation',
       name: 'CRM and workflow automation',
-      title: 'CRM Integration & Lead Follow-Up Automation | D3 Agency',
+      title: 'CRM Integration & Lead Follow-Up Automation | d3tech',
       heading: 'CRM integration and enquiry follow-up',
       description: 'Connect your website form to your CRM so your team can see new enquiries and follow up. We can add confirmations or reminders.',
       socialImage: { name: 'crm-automation', alt: 'd3tech. CRM and workflow automation. A yellow path branches across a cobalt grid.' },
@@ -123,7 +123,7 @@ export const localServices = {
   path: '/software-development-mahemdavad-ahmedabad/',
   areas: ['Mahemdavad', 'Ahmedabad'],
   heading: 'Software development for Mahemdavad and Ahmedabad',
-  title: 'Software Development in Mahemdavad & Ahmedabad | D3 Agency',
+  title: 'Software Development in Mahemdavad & Ahmedabad | d3tech',
   description: 'We build websites, web apps and CRM integrations for businesses in Mahemdavad and Ahmedabad, Gujarat. See our work and ask for an estimate.',
   socialImage: { name: 'mahemdavad-ahmedabad', alt: 'd3tech. Software development for Mahemdavad and Ahmedabad. A yellow diagonal connects two squares on a cobalt grid.' },
 };

@@ -61,7 +61,7 @@ for path, page in pages.items():
     assert metas['og:url'] == url
     assert metas['twitter:card'] == 'summary_large_image'
     assert metas['og:type'] == 'website'
-    assert metas['og:site_name'] == 'D3 Agency'
+    assert metas['og:site_name'] == 'd3tech'
     assert metas['og:locale'] == 'en_IN'
     assert 'noindex' not in metas['robots']
     assert 90 <= len(metas['description']) <= 180, (path, len(metas['description']))
