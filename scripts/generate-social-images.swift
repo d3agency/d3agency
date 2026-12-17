@@ -23,6 +23,7 @@ if CommandLine.arguments.contains("--cards") {
         ("crm-automation", "CRM and workflow\nautomation", [[(0, 2), (2, 2), (2, 0), (4, 0)], [(2, 2), (2, 4), (4, 4)]]),
         ("case-studies", "Case studies", [[(0, 3)], [(2, 2)], [(4, 1)]]),
         ("mahemdavad-ahmedabad", "Software development\nfor Mahemdavad and\nAhmedabad", [[(0, 3), (4, 1)]]),
+        ("privacy", "Privacy policy", [[(1, 1), (3, 1), (3, 3), (1, 3), (1, 1)]]),
     ]
     let paper = color(0xF3F7FF)
     let yellow = color(0xF4EE50)
@@ -65,7 +66,7 @@ if CommandLine.arguments.contains("--cards") {
             }
         }
     }
-    print("Generated five page-specific social cards.")
+    print("Generated six page-specific social cards.")
 } else {
     for (name,size) in [("logo.png",512),("apple-touch-icon.png",180)] {
         try render(NSSize(width:size,height:size),to:root.appendingPathComponent(name)) { h in

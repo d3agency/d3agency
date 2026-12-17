@@ -13,7 +13,8 @@ origin = 'https://d3tech.agency'
 service_paths = {'/services/website-design/', '/services/mvp-development/', '/services/crm-automation/'}
 case_studies = '/case-studies/'
 local_services = '/software-development-mahemdavad-ahmedabad/'
-paths = {'/', case_studies, local_services} | service_paths
+privacy = '/privacy/'
+paths = {'/', case_studies, local_services, privacy} | service_paths
 
 
 class Page(HTMLParser):
@@ -111,6 +112,9 @@ for path, page in pages.items():
         organization = next(item for item in graph if item['@type'] == 'Organization')
         assert {area['name'] for area in organization['areaServed']} == {'Mahemdavad', 'Ahmedabad'}
         assert all(area['containedInPlace']['name'] == 'Gujarat' for area in organization['areaServed'])
+    elif path == privacy:
+        assert not services and all(item['@type'] != 'FAQPage' for item in graph), path
+        assert 'cookies' in html and 'Cal.com' in html, path
     else:
         faq = next(item for item in graph if item['@type'] == 'FAQPage')
         visible = [unescape(q) for q in re.findall(r'<dt>([^<]*)</dt>', html)]
@@ -127,7 +131,8 @@ for path, page in pages.items():
         assert local_services in links, path
     if path == local_services:
         assert f'{case_studies}#mankrruuti' in links and '/#pricing' in links, path
-    if path != case_studies:
+    assert privacy in links, path
+    if path not in {case_studies, privacy}:
         assert service_paths - {path} <= links, path
     for tag, attrs in page.tags:
         attr = {'a': 'href', 'link': 'href', 'script': 'src', 'img': 'src'}.get(tag)
@@ -164,6 +169,7 @@ assert any(tag == 'meta' and attrs.get('name') == 'robots' and 'noindex' in attr
            for tag, attrs in not_found.tags)
 assert not any(tag == 'link' and attrs.get('rel') == 'canonical' for tag, attrs in not_found.tags)
 assert {'/', case_studies, '/#contact'} <= {attrs.get('href') for tag, attrs in not_found.tags if tag == 'a'}
+assert f'{origin}{privacy}' in llms
 bots = ('OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-User', 'ClaudeBot',
         'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot')
 for bot in bots:

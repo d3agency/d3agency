@@ -1,4 +1,4 @@
-import { caseStudiesPath, localServices, site, servicePath } from '../data/site.js';
+import { caseStudiesPath, localServices, privacyPath, site, servicePath } from '../data/site.js';
 import { buildDate, home } from './seo.js';
 
 const qa = questions => questions.map(({ question, answer }) => `### ${question}\n\n${answer}`).join('\n\n');
@@ -13,6 +13,7 @@ Book a call: ${site.bookingUrl}. On the call we learn about your business and th
 Contact: ${site.email} or the enquiry form at ${home}#contact
 Founder: Dhruv.
 Alternate names: D3, D3 Tech, D3 Agency.
+Privacy policy: ${site.origin}${privacyPath}
 
 ## Services
 

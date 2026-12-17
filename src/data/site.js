@@ -119,6 +119,7 @@ export const site = {
 
 export const servicePath = service => `/services/${service.slug}/`;
 export const caseStudiesPath = '/case-studies/';
+export const privacyPath = '/privacy/';
 export const localServices = {
   path: '/software-development-mahemdavad-ahmedabad/',
   areas: ['Mahemdavad', 'Ahmedabad'],

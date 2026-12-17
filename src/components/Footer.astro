@@ -1,5 +1,5 @@
 ---
-import { localServices, site } from '../data/site.js';
+import { localServices, privacyPath, site } from '../data/site.js';
 import ContactForm from './ContactForm.astro';
 ---
 <footer class="wrap" id="contact">
@@ -24,6 +24,7 @@ import ContactForm from './ContactForm.astro';
   </section>
   <div class="footer-links">
     <a href={localServices.path}>{localServices.heading}</a>
+    <a href={privacyPath}>Privacy policy</a>
     <a href={`https://www.google.com/preferences/source?q=${new URL(site.origin).hostname}`} rel="noopener" target="_blank">Add d3tech as a preferred source on Google</a>
   </div>
 </footer>
