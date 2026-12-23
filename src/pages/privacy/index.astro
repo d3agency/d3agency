@@ -3,7 +3,7 @@ import { privacyPath, site } from '../../data/site.js';
 import Layout from '../../layouts/Layout.astro';
 import Band from '../../components/Band.astro';
 import Hatch from '../../components/Hatch.astro';
-const updated = { iso: '2026-12-17', label: '17 December 2026' };
+const updated = { iso: '2026-12-23', label: '23 December 2026' };
 const page = {
   title: 'Privacy Policy | d3tech',
   description: 'How d3tech handles the details you send through our contact form, email or call booking, and how to ask us to see or delete them.',
@@ -28,6 +28,7 @@ const page = {
         <ul>
           <li>We only collect what you choose to send us.</li>
           <li>This site sets no cookies and runs no analytics or advertising trackers.</li>
+          <li>If you switch between the light and dark theme, your browser remembers your choice. It isn't sent to us.</li>
           <li>We use your details to reply to you and to work with you. We don't sell them or share them for marketing.</li>
           <li>Email <a href={`mailto:${site.email}`}>{site.email}</a> to see, correct or delete what we hold about you.</li>
         </ul>
