@@ -1,6 +1,6 @@
 # D3 Agency
 
-A responsive website for Dhruv's independent digital studio, built with Astro. Every page is prerendered to plain HTML at build time (`output: 'static'`, no adapter and no server process), so crawlers, answer engines and visitors without JavaScript get the full content. Fonts are self-hosted.
+A responsive website for Dhruv's independent digital studio, built with Astro. Every page is prerendered to plain HTML at build time (`output: 'static'`, no adapter and no server process), so crawlers, answer engines and visitors without JavaScript get the full content. Fonts are self-hosted, and no request goes to a third-party font host.
 
 ```sh
 npm install
@@ -30,12 +30,22 @@ Inputs use native browser editing and autocomplete. Name and message are limited
 
 ## Structure
 
-- `src/data/site.js` is the single source of truth for copy, services, pricing, FAQs and projects.
+- `src/data/site.js` is the single source of truth for copy, services, pricing, FAQs, projects, the call steps and the hero board routes (`service.board`).
 - `src/pages/` holds the homepage, the service page route (`services/[slug]`) and the generated `robots.txt`, `sitemap.xml`, `llms.txt` and `llm.txt` endpoints.
-- `src/layouts/Layout.astro` renders the head metadata, JSON-LD and shared chrome. `src/lib/seo.js` builds the schema graph and the build date used for `dateModified` and sitemap `lastmod`.
-- `src/components/` holds the section components. `src/styles/style.css` is imported once by the layout.
-- `src/scripts/` holds the contact and quote form logic, bundled by Astro as one small client script.
-- `public/` holds assets served at fixed URLs: fonts, images and Open Graph cards.
+- `src/layouts/Layout.astro` renders the head metadata, JSON-LD, the theme script and the shared chrome: header, contact section (`#contact`, `#book-call`) and footer. `src/lib/seo.js` builds the schema graph and the build date used for `dateModified` and sitemap `lastmod`.
+- `src/components/` holds the section components. `Band.astro` and `Hatch.astro` draw the frame grid: a 1200px container with hairline rails, corner marks and hatch strips between bands. `Board.astro` is the hero chessboard.
+- `tokens.css` holds the colour, type and spacing tokens for the light and dark themes. `src/styles/style.css` is imported once by the layout.
+- `src/scripts/` holds the contact form logic and `main.js` (theme toggle, mobile menu, board announcements), bundled by Astro as one small client script.
+- `public/` holds assets served at fixed URLs: fonts, the brand logo (`brand/`), images and Open Graph cards.
+
+## Design
+
+The site uses a "frame grid": full-width bands inside a 1200px railed container, split into a white copy side and a light grey panel side. Accent colour is cobalt `#0339A0` (a lighter blue in dark mode). Signal yellow `#F4EB4F` is only used for the d3 square in the logo and on the board.
+
+- **Themes.** Light and dark follow the system. The header toggle stores an explicit choice in `localStorage` (`theme`), and an inline head script applies it before first paint.
+- **Fonts.** Inter and JetBrains Mono, variable, latin subset, self-hosted in `public/fonts/` with their SIL Open Font Licences in `public/licenses/`. A metric-matched fallback keeps the swap from moving the layout.
+- **Hero board.** Each service is a chess piece making legal moves to d3; each square is one step from the first call to launch. Radio buttons pick the route and CSS shows it, so it works by keyboard and touch, with reduced motion, and without JavaScript.
+- **No JavaScript.** Navigation links stay visible, the board still switches, and every FAQ answer is open. The theme toggle and menu button are hidden.
 
 ## Search metadata and crawler files
 
