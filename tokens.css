@@ -1,17 +1,93 @@
+/* d3tech design tokens.
+   Light is the default. Dark follows prefers-color-scheme unless the header
+   toggle stored an explicit choice, which the head script puts in data-theme. */
 :root {
-  --color-paper: #fff;
-  --color-ink: #222;
-  --color-muted: #5b5b5b;
-  --color-accent: #17469a;
-  --color-rule: #ddd;
-  --color-control-border: #858585;
-  --color-danger: #9b2424;
-  --color-ok: #246137;
-  --font-body: system-ui, sans-serif;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #f5f6f8;
+  --card: #ffffff;
+  --ink: #15171a;
+  --body: #3f444b;
+  --muted: #5a6068;
+  --line: #e3e5e9;
+  --field-line: #858b94;
+  --mark: #8e949c;
+  --hatch: #d9dce1;
+  --chip: #eceef1;
+  --accent: #0339a0;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6edfa;
+  --btn2: #eceef1;
+  --btn2-ink: #15171a;
+  --sq-light: #ffffff;
+  --sq-dark: #e3e6eb;
+  --danger: #a3221d;
+  --ok: #1e6a3a;
+
+  /* Brand colours. Signal yellow has one job: the d3 square. */
+  --spot: #f4eb4f;
+  --spot-ink: #0f2750;
+
+  --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --rail: 1200px;
+  --gutter: 16px;
+  --pad: 24px;
+  --radius: 16px;
+  --radius-sm: 12px;
+}
+
+@media (min-width: 640px) {
+  :root { --pad: 48px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0b0c0e;
+    --panel: #121418;
+    --card: #0e1013;
+    --ink: #ecedef;
+    --body: #c4c8ce;
+    --muted: #a2a8b0;
+    --line: #262a31;
+    --field-line: #6c737d;
+    --mark: #5f6670;
+    --hatch: #2b3038;
+    --chip: #1c1f25;
+    --accent: #8cb0ff;
+    --accent-ink: #0b1d40;
+    --accent-soft: #17233d;
+    --btn2: #1c1f25;
+    --btn2-ink: #ecedef;
+    --sq-light: #181b20;
+    --sq-dark: #0f1114;
+    --danger: #ff8f87;
+    --ok: #7fd49c;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --panel: #121418;
+  --card: #0e1013;
+  --ink: #ecedef;
+  --body: #c4c8ce;
+  --muted: #a2a8b0;
+  --line: #262a31;
+  --field-line: #6c737d;
+  --mark: #5f6670;
+  --hatch: #2b3038;
+  --chip: #1c1f25;
+  --accent: #8cb0ff;
+  --accent-ink: #0b1d40;
+  --accent-soft: #17233d;
+  --btn2: #1c1f25;
+  --btn2-ink: #ecedef;
+  --sq-light: #181b20;
+  --sq-dark: #0f1114;
+  --danger: #ff8f87;
+  --ok: #7fd49c;
 }

@@ -4,6 +4,8 @@ import { site } from '../data/site.js';
 import { socialImage, structuredData } from '../lib/seo.js';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Contact from '../components/Contact.astro';
+import Hatch from '../components/Hatch.astro';
 
 const { page, service, path, notFound = false } = Astro.props;
 const url = `${site.origin}${path}`;
@@ -15,7 +17,12 @@ const jsonLd = ogImage && structuredData(page, url, service, ogImage);
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<script is:inline>(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=null;if(t)d.setAttribute('data-theme',t);d.setAttribute('data-theme-now',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))})()</script>
+<link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <title>{page.title}</title>
 <meta name="description" content={page.description}>
 <meta name="robots" content={notFound ? 'noindex, follow' : 'index, follow, max-image-preview:large'}>
@@ -44,11 +51,14 @@ const jsonLd = ogImage && structuredData(page, url, service, ogImage);
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<Header path={path} contactHref={notFound ? '/#contact' : '#contact'} />
-<main class="wrap" id="main">
+<Header path={path} contactHref={notFound ? '/#contact' : '#contact'} bookHref={notFound ? '/#book-call' : '#book-call'} />
+<Hatch />
+<main id="main">
 <slot />
+{!notFound && <Fragment><Hatch /><Contact steps={path !== '/'} /></Fragment>}
 </main>
-{!notFound && <Footer />}
+<Hatch />
+<Footer />
 <script>
   import '../scripts/main.js';
 </script>

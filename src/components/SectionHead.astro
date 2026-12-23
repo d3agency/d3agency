@@ -1,0 +1,11 @@
+---
+const { tag, title, id, aside } = Astro.props;
+---
+<div class="section-head">
+  <div>
+    {tag && <p class="tag">{tag}</p>}
+    <h2 class="h2" id={id}>{title}</h2>
+  </div>
+  {aside && <p class="aside">{aside}</p>}
+  <slot />
+</div>

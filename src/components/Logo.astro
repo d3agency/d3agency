@@ -1,0 +1,12 @@
+---
+// The d3tech logo from public/brand, inlined so the wordmark follows the theme.
+// The square stays signal yellow with tile-ink lettering in both themes.
+import logo from '../../public/brand/d3tech-logo.svg?raw';
+
+const svg = logo
+  .replace(/<title[^>]*>.*?<\/title>/s, '')
+  .replace(/\srole="img"|\saria-labelledby="[^"]*"/g, '')
+  .replace('<svg ', '<svg aria-hidden="true" focusable="false" width="120" height="49" ')
+  .replace('fill="#0C1F45"', 'fill="currentColor"');
+---
+<Fragment set:html={svg} />

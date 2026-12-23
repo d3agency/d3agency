@@ -1,15 +1,32 @@
 ---
 import { caseStudiesPath, site } from '../data/site.js';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 
-const { path, contactHref } = Astro.props;
+const { path, contactHref, bookHref } = Astro.props;
 const homePrefix = path === '/' ? '' : '/';
+const links = [
+  { href: caseStudiesPath, label: 'Work', current: path === caseStudiesPath },
+  { href: `${homePrefix}#services`, label: 'Services' },
+  { href: `${homePrefix}#pricing`, label: 'Pricing' },
+  { href: contactHref, label: 'Contact' },
+];
 ---
-<header class="wrap mast">
-  <a class="logo" href="/" aria-label={`${site.brandName} home`}>{site.brandName}</a>
-  <nav class="links" aria-label="Main navigation">
-    <a href={caseStudiesPath} aria-current={path === caseStudiesPath ? 'page' : undefined}>Work</a>
-    <a href={`${homePrefix}#services`}>Services</a>
-    <a href={`${homePrefix}#pricing`}>Pricing</a>
-    <a href={contactHref}>Contact</a>
-  </nav>
+<header class="site-header" data-open="false">
+  <div class="rail">
+    <a class="logo" href="/" aria-label={`${site.brandName} home`}><Logo /></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <div class="rail">
+        <ul class="nav-list">
+          {links.map(link => <li><a href={link.href} aria-current={link.current ? 'page' : undefined}>{link.label}</a></li>)}
+        </ul>
+        <a class="btn nav-cta" href={bookHref}>Book a call</a>
+      </div>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch to dark theme" data-theme-toggle><Icon name="moon" class="moon" /><Icon name="sun" class="sun" /></button>
+      <a class="btn small header-cta" href={bookHref}>Book a call</a>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-menu-toggle><Icon name="menu" class="open" /><Icon name="close" class="close" /></button>
+    </div>
+  </div>
 </header>

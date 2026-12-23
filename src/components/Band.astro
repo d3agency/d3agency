@@ -1,0 +1,6 @@
+---
+// One full-width band: a hairline-railed 1200px container with corner marks.
+// Pass `as` to change the element, and `class` for the rail's own layout.
+const { as: Tag = 'section', class: railClass, plain = false, ...attrs } = Astro.props;
+---
+<Tag class:list={['band', { plain }]} {...attrs}><div class:list={['rail', railClass]}><slot /></div></Tag>

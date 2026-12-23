@@ -1,0 +1,30 @@
+---
+import { site } from '../data/site.js';
+import Band from './Band.astro';
+import ContactForm from './ContactForm.astro';
+import Icon from './Icon.astro';
+
+// The homepage explains the call in "How we work", so it leaves the steps out here.
+const { steps = true } = Astro.props;
+---
+<Band id="contact" aria-labelledby="contact-title" class="split">
+  <section class="copy stack" id="book-call" aria-labelledby="book-call-title">
+    <h2 class="tag" id="contact-title">Contact</h2>
+    <h3 class="h2" id="book-call-title">Book a call</h3>
+    <p class="lead">The best way to start is a 30-minute video call. Pick a time that suits you.</p>
+    {steps && (
+      <ol class="call-steps">
+        {site.callSteps.map(step => <li><strong>{step.title}</strong> {step.detail}</li>)}
+      </ol>
+    )}
+    <p class="muted">There's no pitch on the call and no obligation afterwards.</p>
+    <a class="btn" href={site.bookingUrl} target="_blank" rel="noopener">Book a 30-minute call <Icon name="arrow-up-right" /></a>
+  </section>
+  <section class="panel" aria-labelledby="question-title">
+    <div class="board-card contact-card stack">
+      <h3 class="h3" id="question-title">Just have a question?</h3>
+      <p class="muted">Email us at <a class="inline-link" href={`mailto:${site.email}`}>{site.email}</a> or send a message below.</p>
+      <ContactForm />
+    </div>
+  </section>
+</Band>

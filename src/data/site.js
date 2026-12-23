@@ -11,6 +11,14 @@ export const site = {
   heroIntro: 'We design websites for service businesses, build first versions of apps, and help teams get website enquiries into their CRM.',
   definition: 'd3tech is a studio for founders and service businesses. We design websites, build web apps and connect website forms to CRMs.',
   projectProcess: "Book a call and tell us about your business and what you need. We'll do our homework afterwards and come back with a written proposal and estimate before any work starts.",
+  callSteps: [
+    { title: 'On the call, we listen.', detail: "Tell us about your business and the problem you want to solve, or what you'd like to build. We'll ask how things work today, who's involved and what's getting in the way." },
+    { title: 'After the call, we do our homework.', detail: 'We look into your business, your current setup and the options, so the plan fits how you actually work.' },
+    { title: 'Then we propose a solution.', detail: "You get a written proposal: what we'd build, how long it will take and what it will cost." },
+  ],
+  // The hero board. Each service is a chess piece whose legal moves end on d3.
+  // Every square is one step, from the first call (the start square) to launch (d3).
+  boardIntro: 'Pick a project. The piece moves from the first call to launch on d3.',
   projects: [
     {
       id: 'elevora', name: 'Elevora Talent Partners', url: 'https://www.elevorapartners.pro/',
@@ -39,6 +47,16 @@ export const site = {
   services: [
     {
       slug: 'website-design',
+      board: {
+        label: 'Website', piece: 'Knight', letter: 'N', squares: ['b1', 'a3', 'c4', 'e5', 'd3'],
+        steps: [
+          { title: 'Call', detail: 'Tell us what you offer and where enquiries should go.' },
+          { title: 'Page plan', detail: 'We agree the pages and, for a redesign, what to keep and redirect.' },
+          { title: 'Design', detail: 'Pages designed and built for phones and desktops.' },
+          { title: 'Details', detail: 'Page titles, share previews, a sitemap and your enquiry form.' },
+          { title: 'Launch', detail: 'The site goes live with enquiries going to WhatsApp or your CRM.' },
+        ],
+      },
       name: 'Website design and development',
       title: 'Custom Website Design for Service Businesses | d3tech',
       heading: 'Custom websites for service businesses',
@@ -63,6 +81,16 @@ export const site = {
     },
     {
       slug: 'mvp-development',
+      board: {
+        label: 'Web app', piece: 'Bishop', letter: 'B', squares: ['f1', 'h3', 'e6', 'c4', 'd3'],
+        steps: [
+          { title: 'Call', detail: 'Tell us who will use it and what they need to do.' },
+          { title: 'Scope', detail: 'An agreed list of what the first version needs to do.' },
+          { title: 'Build', detail: 'A working app, with sign-in, permissions or integrations where needed.' },
+          { title: 'Try it', detail: 'A release you can try with a small group.' },
+          { title: 'Launch', detail: 'You decide what to add next from how people use it.' },
+        ],
+      },
       name: 'Web apps and MVP development',
       title: 'Web App & MVP Development for Founders | d3tech',
       heading: 'Web apps and MVP development',
@@ -87,6 +115,16 @@ export const site = {
     },
     {
       slug: 'crm-automation',
+      board: {
+        label: 'CRM', piece: 'Rook', letter: 'R', squares: ['a1', 'a5', 'g5', 'g3', 'd3'],
+        steps: [
+          { title: 'Call', detail: 'Show us the tools you use and how enquiries arrive today.' },
+          { title: 'Plan', detail: 'What details to collect and who should handle each enquiry.' },
+          { title: 'Connect', detail: 'Your website form connected to your CRM, with notifications if you need them.' },
+          { title: 'Follow-up', detail: 'Confirmation emails or reminders where useful.' },
+          { title: 'Launch', detail: 'Enquiries arrive in your CRM, with a way to spot failed submissions.' },
+        ],
+      },
       name: 'CRM and workflow automation',
       title: 'CRM Integration & Lead Follow-Up Automation | d3tech',
       heading: 'CRM integration and enquiry follow-up',
