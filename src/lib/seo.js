@@ -46,8 +46,8 @@ function serviceEntity(service) {
   return {
     '@type': 'Service', '@id': `${url}#service`, name: service.name, description: service.intro,
     url, provider: { '@id': organizationId }, areaServed: 'Worldwide',
-    ...(plan ? { offers: { '@type': 'Offer', name: plan.name, description: plan.detail, priceCurrency: 'INR', priceSpecification: {
-      '@type': 'PriceSpecification', priceCurrency: 'INR', minPrice: plan.minPrice, ...(plan.maxPrice ? { maxPrice: plan.maxPrice } : {}),
+    ...(plan ? { offers: { '@type': 'Offer', name: plan.name, description: plan.detail, priceCurrency: 'USD', priceSpecification: {
+      '@type': 'PriceSpecification', priceCurrency: 'USD', minPrice: plan.minPrice, ...(plan.maxPrice ? { maxPrice: plan.maxPrice } : {}),
     } } } : {}),
   };
 }

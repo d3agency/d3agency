@@ -25,7 +25,7 @@ ${site.services.map(service => `- [${service.name}](${site.origin}${servicePath(
 
 ${site.projects.map(project => `- [${project.name}](${site.origin}${caseStudiesPath}#${project.id}): ${project.blurb}`).join('\n')}
 
-## Pricing (INR)
+## Pricing (USD)
 
 ${site.pricing.map(plan => `- ${plan.name}: ${plan.price}. ${plan.detail}`).join('\n')}
 

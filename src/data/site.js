@@ -32,8 +32,8 @@ export const site = {
     },
   ],
   pricing: [
-    { name: 'Small web app MVP', service: 'mvp-development', price: '₹50,000 to ₹1,00,000', minPrice: 50000, maxPrice: 100000, detail: 'The price depends on the users, screens and integrations you need in the first release.' },
-    { name: 'CRM and automation', service: 'crm-automation', price: 'From ₹1,00,000', minPrice: 100000, detail: 'The price depends on which tools we connect and what you want to automate.' },
+    { name: 'Small web app MVP', service: 'mvp-development', price: '$600 to $1,200', minPrice: 600, maxPrice: 1200, detail: 'The price depends on the users, screens and integrations you need in the first release.' },
+    { name: 'CRM and automation', service: 'crm-automation', price: 'From $1,200', minPrice: 1200, detail: 'The price depends on which tools we connect and what you want to automate.' },
     { name: 'Websites and larger projects', price: 'Quoted after a call', detail: 'We write up the work and cost after we talk.' },
   ],
   services: [
@@ -79,7 +79,7 @@ export const site = {
         { id: 'd3crm', name: 'D3CRM', detail: 'We built an inbox for website enquiries and use it ourselves on this site.' },
       ],
       faqs: [
-        { question: 'How much does a web app MVP cost?', answer: "A small MVP costs ₹50,000 to ₹1,00,000. The price depends on the users, screens and integrations you need. We'll give you a written estimate before work starts." },
+        { question: 'How much does a web app MVP cost?', answer: "A small MVP costs $600 to $1,200. The price depends on the users, screens and integrations you need. We'll give you a written estimate before work starts." },
         { question: 'What is a web app MVP?', answer: 'An MVP is a first version that people can use. For a customer portal, that might mean letting customers sign in and check the status of a request.' },
         { question: 'Do I need wireframes or a full specification?', answer: "No. Tell us who needs the app and what they should be able to do. If you have sketches or a spreadsheet your team works from, send those too." },
         { question: 'Can you build a tool for my team?', answer: 'Yes. Show us what your team does today, who does it and where the data lives.' },
@@ -103,7 +103,7 @@ export const site = {
         { id: 'd3crm', name: 'D3CRM', detail: 'Our contact form sends enquiries to D3CRM. Visitors get a confirmation when their message goes through.' },
       ],
       faqs: [
-        { question: 'How much does CRM automation cost?', answer: "Projects start at ₹1,00,000. The price depends on the tools and what you want to automate. We'll send an estimate after we talk." },
+        { question: 'How much does CRM automation cost?', answer: "Projects start at $1,200. The price depends on the tools and what you want to automate. We'll send an estimate after we talk." },
         { question: 'Can you connect my existing website form to my CRM?', answer: "Yes, if the tools support a connection. Send us the names of the tools and the details you'd like to collect." },
         { question: 'Which parts of lead follow-up can I automate?', answer: 'You can create a lead, send a confirmation, notify a colleague or set a reminder when someone fills in a form.' },
         { question: 'Do I need to switch CRMs?', answer: "We'll check the one you already use first. It depends on what you need it to do and what it can connect to." },
