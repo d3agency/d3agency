@@ -14,7 +14,11 @@ service_paths = {'/services/website-design/', '/services/mvp-development/', '/se
 case_studies = '/case-studies/'
 local_services = '/software-development-mahemdavad-ahmedabad/'
 privacy = '/privacy/'
-paths = {'/', case_studies, local_services, privacy} | service_paths
+guides_index = '/guides/'
+guide_paths = {'/guides/website-cost-ahmedabad/', '/guides/web-development-companies-ahmedabad/', '/guides/website-form-to-crm/'}
+paths = {'/', case_studies, local_services, privacy, guides_index} | service_paths | guide_paths
+# Pages whose FAQ schema must exist and mirror the visible questions.
+faq_paths = {'/', local_services} | service_paths | guide_paths
 
 
 class Page(HTMLParser):
@@ -24,6 +28,8 @@ class Page(HTMLParser):
         self.ids = []
         self.jsons = []
         self.script = None
+        self.h1 = None
+        self.texts = []
         self.feed(source)
 
     def handle_starttag(self, tag, attrs):
@@ -33,15 +39,27 @@ class Page(HTMLParser):
             self.ids.append(attrs['id'])
         if tag == 'script' and attrs.get('type') == 'application/ld+json':
             self.script = ''
+        if tag == 'h1':
+            self.h1 = ''
 
     def handle_data(self, data):
         if self.script is not None:
             self.script += data
+        if self.h1 is not None:
+            self.h1 += data
+        self.texts.append(data)
 
     def handle_endtag(self, tag):
+        if tag == 'h1' and self.h1 is not None:
+            self.heading = self.h1.strip()
+            self.h1 = None
         if tag == 'script' and self.script is not None:
             self.jsons.append(json.loads(self.script))
             self.script = None
+
+
+def links_of(page):
+    return {attrs.get('href') for tag, attrs in page.tags if tag == 'a'}
 
 
 pages = {path: Page((root / path.lstrip('/') / 'index.html').read_text()) for path in paths}
@@ -61,7 +79,7 @@ for path, page in pages.items():
     assert canonical == [url], path
     assert metas['og:url'] == url
     assert metas['twitter:card'] == 'summary_large_image'
-    assert metas['og:type'] == 'website'
+    assert metas['og:type'] == ('article' if path in guide_paths else 'website'), path
     assert metas['og:site_name'] == 'd3tech'
     assert metas['og:locale'] == 'en_IN'
     assert 'noindex' not in metas['robots']
@@ -104,6 +122,31 @@ for path, page in pages.items():
         breadcrumbs = next(item for item in graph if item['@type'] == 'BreadcrumbList')
         assert [item['item'] for item in breadcrumbs['itemListElement']] == [origin + '/', url]
 
+    if path in guide_paths or path == guides_index:
+        breadcrumbs = next(item for item in graph if item['@type'] == 'BreadcrumbList')
+        trail = [origin + '/', origin + guides_index] + ([url] if path in guide_paths else [])
+        assert [item['item'] for item in breadcrumbs['itemListElement']] == trail, path
+        assert webpage['breadcrumb']['@id'] == breadcrumbs['@id'], path
+        assert not services, path
+    if path in guide_paths:
+        organization = next(item for item in graph if item['@type'] == 'Organization')
+        article = next(item for item in graph if item['@type'] == 'Article')
+        assert article['headline'] == page.heading, (path, 'Article headline must match the h1')
+        assert article['author']['@id'] == article['publisher']['@id'] == organization['@id'], path
+        assert article['mainEntityOfPage']['@id'] == webpage['@id'] and article['url'] == url, path
+        assert article['image']['url'] == metas['og:image'], path
+        times = [attrs['datetime'] for tag, attrs in page.tags if tag == 'time']
+        assert times[0] == article['datePublished'] == metas['article:published_time'], (path, 'published date must be visible')
+        assert times[-1] == article['dateModified'] == webpage['dateModified'] == metas['article:modified_time'], path
+        assert article['datePublished'] <= article['dateModified'], path
+        assert guides_index in links_of(page) and '#hero-title' not in links_of(page), path
+        sections = [attrs['id'] for tag, attrs in page.tags if tag == 'h2' and 'id' in attrs and 'class' not in attrs]
+        toc = [attrs['href'][1:] for tag, attrs in page.tags if tag == 'a' and attrs.get('href', '').startswith('#') and attrs['href'][1:] in sections]
+        assert sections and toc[:len(sections)] == sections, (path, 'the contents list must cover every section')
+        assert '\u2014' not in html, (path, 'no em dashes in guide copy')
+        assert guide_paths - {path} <= links_of(page), (path, 'link to the other guides')
+    if path == guides_index:
+        assert guide_paths <= links_of(page), path
     if path == case_studies:
         assert not services and all(item['@type'] != 'FAQPage' for item in graph), path
         articles = {attrs.get('id') for tag, attrs in page.tags if tag == 'article'}
@@ -115,12 +158,14 @@ for path, page in pages.items():
     elif path == privacy:
         assert not services and all(item['@type'] != 'FAQPage' for item in graph), path
         assert 'cookies' in html and 'Cal.com' in html, path
-    else:
+    if path in faq_paths:
         faq = next(item for item in graph if item['@type'] == 'FAQPage')
         visible = [unescape(q) for q in re.findall(r'<dt>([^<]*)</dt>', html)]
         assert [item['name'] for item in faq['mainEntity']] == visible, (path, 'FAQPage must mirror visible questions')
         assert any(tag == 'dl' and 'answer-list' in attrs.get('class', '').split()
                    for tag, attrs in page.tags), path
+    else:
+        assert all(item['@type'] != 'FAQPage' for item in graph), (path, 'FAQ schema without visible questions')
     assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', webpage['dateModified']), path
 
     links = {attrs.get('href') for tag, attrs in page.tags if tag == 'a'}
@@ -132,6 +177,11 @@ for path, page in pages.items():
     if path == local_services:
         assert f'{case_studies}#mankrruuti' in links and '/#pricing' in links, path
     assert privacy in links, path
+    assert guides_index in links, (path, 'navigation must reach the guides')
+    if path in {'/', local_services, '/services/website-design/', '/services/crm-automation/'}:
+        assert links & guide_paths, (path, 'link to a relevant guide')
+    if path == local_services:
+        assert {'/guides/web-development-companies-ahmedabad/', '/guides/website-cost-ahmedabad/'} <= links, path
     if path not in {case_studies, privacy}:
         assert service_paths - {path} <= links, path
     for tag, attrs in page.tags:
@@ -154,6 +204,11 @@ xml = ET.parse(root / 'sitemap.xml')
 ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
 locations = [node.text for node in xml.findall('s:url/s:loc', ns)]
 assert sorted(locations) == sorted(origin + path for path in paths)
+lastmods = {node.findtext('s:loc', namespaces=ns): node.findtext('s:lastmod', namespaces=ns) for node in xml.findall('s:url', ns)}
+for path in guide_paths:
+    article = next(item for item in pages[path].jsons[0]['@graph'] if item['@type'] == 'Article')
+    assert lastmods[origin + path] == article['dateModified'], (path, 'sitemap lastmod must be the guide date')
+assert lastmods[origin + guides_index] == max(lastmods[origin + path] for path in guide_paths)
 assert len(xml.findall('s:url/s:lastmod', ns)) == len(locations), 'every sitemap URL needs lastmod'
 assert {file.parent.relative_to(root).as_posix() for file in root.rglob('index.html')} == {
     path.strip('/') or '.' for path in paths
@@ -174,6 +229,16 @@ bots = ('OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot', 'Claude-U
         'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot')
 for bot in bots:
     assert f'User-agent: {bot}\nAllow: /' in robots, f'{bot} must be allowed'
+shortlist = (root / 'guides/web-development-companies-ahmedabad/index.html').read_text()
+intro = unescape(shortlist[shortlist.index('<h1'):shortlist.index('<article')])
+assert 'd3tech wrote this list' in intro and 'small web studio' in intro, 'the shortlist must say who wrote it, at the top'
+assert 'isn’t a ranking' in intro or "isn't a ranking" in intro
+entries = re.findall(r'<h3 id="[^"]+">([^<]+)</h3>', shortlist)
+assert entries and entries == sorted(entries, key=str.lower), 'shortlist entries must stay alphabetical'
+assert 'd3tech' not in entries
+cost = (root / 'guides/website-cost-ahmedabad/index.html').read_text()
+assert 'quote websites after a call' in cost, 'the cost guide must not invent a d3tech website price'
+assert all(f'{origin}{path}' in llms for path in guide_paths) and 'Is this list a ranking?' in llms
 assert 'Why is it called d3tech?' in llms and 'a studio for founders' in llms
 assert 'one-person' not in llms.lower() and 'one-person' not in (root / 'index.html').read_text().lower()
 for file in root.rglob('*'):

@@ -31,7 +31,8 @@ Inputs use native browser editing and autocomplete. Name and message are limited
 ## Structure
 
 - `src/data/site.js` is the single source of truth for copy, services, pricing, FAQs, projects, the call steps and the hero board routes (`service.board`).
-- `src/pages/` holds the homepage, the service page route (`services/[slug]`) and the generated `robots.txt`, `sitemap.xml`, `llms.txt` and `llm.txt` endpoints.
+- `src/pages/` holds the homepage, the service page route (`services/[slug]`), the guides (`guides/` and `guides/[slug]`) and the generated `robots.txt`, `sitemap.xml`, `llms.txt` and `llm.txt` endpoints.
+- `src/data/guides.js` holds each guide's title, description, dates, FAQs and social card. The article body is `src/content/guides/<slug>.md`, starting at `##` because the page renders the `h1`. `published` and `updated` are the guide's real dates: change `updated` only when the article changes. They feed the visible byline, the Article schema and the sitemap `lastmod`. Facts about other companies or prices must link to the page they came from.
 - `src/layouts/Layout.astro` renders the head metadata, JSON-LD, the theme script and the shared chrome: header, contact section (`#contact`, `#book-call`) and footer. `src/lib/seo.js` builds the schema graph and the build date used for `dateModified` and sitemap `lastmod`.
 - `src/components/` holds the section components. `Band.astro` and `Hatch.astro` draw the frame grid: a 1200px container with hairline rails, corner marks and hatch strips between bands. `Board.astro` is the hero chessboard.
 - `tokens.css` holds the colour, type and spacing tokens for the light and dark themes. `src/styles/style.css` is imported once by the layout.
@@ -51,4 +52,6 @@ The site uses a "frame grid": full-width bands inside a 1200px railed container,
 
 The canonical origin is `https://d3tech.agency`. The sitemap, robots file and `llms.txt` (with `llm.txt` as an identical copy) are generated from `src/data/site.js` at build time, so they never drift from the pages. The structured data describes the studio, its services and breadcrumbs, and the FAQ schema mirrors the visible questions. Each indexable page has its own 1200×630 PNG for Open Graph and X previews. On macOS, run `swift scripts/generate-social-images.swift --cards` to regenerate the interior page cards.
 
-Run `npm test`, `npm run build` and `npm run check`. The check reads `dist/` and verifies canonical URLs, structured data, FAQ mirroring, sitemap lastmod, crawler allowances, the enquiry paths, image dimensions, duplicate IDs and internal links. See `deploy/README.md` for production and Search Console checks.
+Each guide is an `Article` by the studio (author and publisher are the Organization), with a Home > Guides > guide breadcrumb and a FAQ schema that mirrors its visible questions. Guide social cards were rendered from the same layout as `scripts/generate-social-images.swift`, which lists them too.
+
+Run `npm test`, `npm run build` and `npm run check`. `npm test` also checks guide metadata, dates, links and the shortlist's disclosure and order. The check reads `dist/` and verifies canonical URLs, structured data, FAQ mirroring, sitemap lastmod, crawler allowances, the enquiry paths, image dimensions, duplicate IDs and internal links. See `deploy/README.md` for production and Search Console checks.
