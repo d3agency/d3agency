@@ -573,3 +573,45 @@ a.row:hover .row-title { text-decoration: underline; }
 
 /* Heading links keep their line height but get a 44px tap area. */
 .card-title a, .plan-name a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+
+/* Guides */
+.guide-title { font-size: clamp(2.25rem, 5.6vw, 3.25rem); }
+.byline { color: var(--muted); }
+.row-date { display: block; margin-top: 6px; font-size: 0.8125rem; }
+.guide-body > .guide-side { border-top: 0; border-bottom: 1px solid var(--line); }
+.guide-side .stack { gap: 14px; }
+.guide-prose { max-width: none; }
+.guide-prose > * { max-width: 42rem; }
+.guide-prose h2 {
+  margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line);
+  color: var(--ink); font-size: clamp(1.5rem, 3.4vw, 1.875rem); font-weight: 300; line-height: 1.15; letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.guide-prose h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.guide-prose strong { color: var(--ink); font-weight: 600; }
+.guide-prose ol { display: flex; flex-direction: column; gap: 8px; padding-left: 1.5rem; list-style: decimal; }
+.guide-prose ol li::marker { color: var(--muted); font-family: var(--font-mono); font-size: 0.875em; }
+.guide-prose blockquote { margin: 0; padding: 16px 20px; border-left: 2px solid var(--accent); background: var(--panel); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.guide-prose pre { overflow-x: auto; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel); font-size: 0.875rem; line-height: 1.5; }
+.guide-prose pre code { font-size: inherit; }
+.guide-prose :not(pre) > code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--chip); overflow-wrap: anywhere; }
+.table-wrap, .guide-prose table { max-width: 100%; }
+.guide-prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.9375rem; }
+.guide-prose th, .guide-prose td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.guide-prose th { color: var(--ink); font-weight: 500; white-space: nowrap; }
+.guide-prose a { overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  .guide-prose table, .guide-prose tbody, .guide-prose tr, .guide-prose td { display: block; }
+  .guide-prose thead { display: none; }
+  .guide-prose tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .guide-prose td { padding: 2px 0; border: 0; }
+  .guide-prose td:first-child { color: var(--ink); font-weight: 500; }
+  .guide-prose td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; margin-top: 8px; color: var(--muted); font: 500 0.75rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+}
+.guide-prose td a { overflow-wrap: normal; }
+.guide-prose td:first-child { min-width: 7.5rem; }
+@media (min-width: 1024px) {
+  .guide-body > .guide-side { border-bottom: 0; border-right: 1px solid var(--line); border-left: 0; }
+  .guide-side .stack { position: sticky; top: 96px; }
+  .guide-body > .copy { padding-block: 72px; }
+}

@@ -1,0 +1,21 @@
+---
+// A list of guides as rows, for the guides index and "related" bands.
+import { guidePath } from '../data/guides.js';
+import { formatDate } from '../lib/guides.js';
+import Icon from './Icon.astro';
+
+const { guides, heading = 'h3' } = Astro.props;
+const H = heading;
+---
+<ul class="rows">
+  {guides.map((guide, i) => (
+    <li>
+      <a class="row" href={guidePath(guide)}>
+        <span class="num mono">{String(i + 1).padStart(2, '0')}</span>
+        <H class="row-title">{guide.heading}</H>
+        <span class="row-text">{guide.summary} <span class="mono row-date">Updated {formatDate(guide.updated)}</span></span>
+        <span class="row-end"><Icon name="arrow-right" /></span>
+      </a>
+    </li>
+  ))}
+</ul>

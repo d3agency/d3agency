@@ -28,7 +28,9 @@ const jsonLd = ogImage && structuredData(page, url, service, ogImage);
 <meta name="robots" content={notFound ? 'noindex, follow' : 'index, follow, max-image-preview:large'}>
 {ogImage && <Fragment>
 <link rel="canonical" href={url}>
-<meta property="og:type" content="website">
+<meta property="og:type" content={page.article ? 'article' : 'website'}>
+{page.article && <Fragment><meta property="article:published_time" content={page.article.published}>
+<meta property="article:modified_time" content={page.article.updated}></Fragment>}
 <meta property="og:site_name" content={site.name}>
 <meta property="og:locale" content="en_IN">
 <meta property="og:url" content={url}>

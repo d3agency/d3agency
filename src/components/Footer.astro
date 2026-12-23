@@ -1,5 +1,6 @@
 ---
 import { caseStudiesPath, localServices, privacyPath, site, servicePath } from '../data/site.js';
+import { guidesPath } from '../data/guides.js';
 import Band from './Band.astro';
 import Logo from './Logo.astro';
 
@@ -9,6 +10,7 @@ const columns = [
     { href: caseStudiesPath, label: 'Case studies' },
     { href: '/#pricing', label: 'Pricing' },
     { href: '/#faq', label: 'Questions' },
+    { href: guidesPath, label: 'Guides' },
     { href: localServices.path, label: localServices.heading },
   ] },
   { title: 'More', links: [

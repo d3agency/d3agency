@@ -1,5 +1,6 @@
 ---
 import { caseStudiesPath, site } from '../data/site.js';
+import { guidesPath } from '../data/guides.js';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 
@@ -9,6 +10,7 @@ const links = [
   { href: caseStudiesPath, label: 'Work', current: path === caseStudiesPath },
   { href: `${homePrefix}#services`, label: 'Services' },
   { href: `${homePrefix}#pricing`, label: 'Pricing' },
+  { href: guidesPath, label: 'Guides', current: path.startsWith(guidesPath) },
   { href: contactHref, label: 'Contact' },
 ];
 ---

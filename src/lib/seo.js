@@ -57,21 +57,37 @@ const faqPage = (url, questions) => ({
   mainEntity: questions.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
 });
 
+const breadcrumbList = (url, trail) => ({
+  '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`,
+  itemListElement: trail.map(({ name, path }, i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${site.origin}${path}` })),
+});
+
+// A guide is an Article written and published by the studio. Its dates are the
+// guide's own, so a rebuild never makes an old article look new.
+const articleEntity = (url, article, image) => ({
+  '@type': 'Article', '@id': `${url}#article`, headline: article.headline, description: article.description,
+  url, mainEntityOfPage: { '@id': `${url}#webpage` }, inLanguage: 'en',
+  datePublished: article.published, dateModified: article.updated,
+  author: { '@id': organizationId }, publisher: { '@id': organizationId },
+  image: { '@type': 'ImageObject', url: image.url, width: image.width, height: image.height },
+  ...(article.about ? { about: article.about } : {}),
+});
+
+// `page.breadcrumbs` is the visible trail ([{ name, path }]); service pages get Home > service.
 export function structuredData(page, url, service, image) {
+  const trail = page.breadcrumbs ?? (service ? [{ name: 'Home', path: '/' }, { name: service.name, path: servicePath(service) }] : null);
   const graph = [organization, website, {
     '@type': 'WebPage', '@id': `${url}#webpage`, url, name: page.title, description: page.description,
-    isPartOf: { '@id': websiteId }, inLanguage: 'en', dateModified: buildDate,
-    about: { '@id': service ? `${url}#service` : organizationId },
+    isPartOf: { '@id': websiteId }, inLanguage: 'en', dateModified: page.article?.updated ?? buildDate,
+    ...(page.article ? { datePublished: page.article.published } : {}),
+    about: { '@id': service ? `${url}#service` : page.article ? `${url}#article` : organizationId },
     primaryImageOfPage: { '@type': 'ImageObject', url: image.url, width: image.width, height: image.height },
-    ...(service ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
+    ...(trail ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
   }];
+  if (trail) graph.push(breadcrumbList(url, trail));
+  if (page.article) graph.push(articleEntity(url, page.article, image));
   if (service) {
-    graph.push(serviceEntity(service), {
-      '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: home },
-        { '@type': 'ListItem', position: 2, name: service.name, item: url },
-      ],
-    });
+    graph.push(serviceEntity(service));
   } else if (url === home) {
     graph.push(...site.services.map(serviceEntity));
   }

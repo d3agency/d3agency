@@ -1,0 +1,44 @@
+---
+import { guides, guidePath, guidesIndex, guidesPath } from '../../data/guides.js';
+import { site } from '../../data/site.js';
+import { guidesTrail } from '../../lib/guides.js';
+import Band from '../../components/Band.astro';
+import GuideLinks from '../../components/GuideLinks.astro';
+import Hatch from '../../components/Hatch.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ServiceRows from '../../components/ServiceRows.astro';
+import Layout from '../../layouts/Layout.astro';
+
+const page = { ...guidesIndex, breadcrumbs: guidesTrail };
+---
+<Layout page={page} path={guidesPath}>
+  <Band aria-labelledby="hero-title" class="split">
+    <div class="copy hero-copy">
+      <div class="stack">
+        <nav class="breadcrumbs mono" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{guidesIndex.heading}</span></nav>
+        <h1 class="display" id="hero-title">{guidesIndex.heading}</h1>
+      </div>
+      <p class="lead">{guidesIndex.intro}</p>
+    </div>
+    <div class="panel">
+      <div class="board-card">
+        <p class="mono">{guides.length} guides</p>
+        <ul class="index-list">
+          {guides.map((guide, i) => <li><a href={guidePath(guide)}><span>{guide.heading}</span><span class="mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></a></li>)}
+        </ul>
+      </div>
+    </div>
+  </Band>
+  <Hatch />
+
+  <Band aria-labelledby="all-guides-title">
+    <SectionHead tag="Read" title="All guides" id="all-guides-title" aside="Written by d3tech, a small studio in Gujarat. Where a guide mentions our own work or prices, it says so." />
+    <GuideLinks guides={guides} />
+  </Band>
+  <Hatch />
+
+  <Band aria-labelledby="guide-services-title">
+    <SectionHead tag="What we do" title="Services" id="guide-services-title" aside={site.definition} />
+    <ServiceRows services={site.services} />
+  </Band>
+</Layout>

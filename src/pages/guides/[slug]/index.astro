@@ -1,0 +1,77 @@
+---
+import { guides, guidePath, guidesIndex, guidesPath } from '../../../data/guides.js';
+import { site, servicePath } from '../../../data/site.js';
+import { formatDate, guidePage, labelTableCells } from '../../../lib/guides.js';
+import Band from '../../../components/Band.astro';
+import FAQ from '../../../components/FAQ.astro';
+import GuideLinks from '../../../components/GuideLinks.astro';
+import Hatch from '../../../components/Hatch.astro';
+import Icon from '../../../components/Icon.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+import ServiceRows from '../../../components/ServiceRows.astro';
+import Layout from '../../../layouts/Layout.astro';
+
+export function getStaticPaths() {
+  return guides.map(guide => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const bodies = import.meta.glob('../../../content/guides/*.md', { eager: true });
+const body = bodies[`../../../content/guides/${guide.slug}.md`];
+if (!body) throw new Error(`Missing src/content/guides/${guide.slug}.md`);
+const html = labelTableCells(await body.compiledContent());
+const sections = body.getHeadings().filter(heading => heading.depth === 2);
+const page = guidePage(guide);
+const service = site.services.find(s => s.slug === guide.service);
+const others = guides.filter(other => other !== guide);
+---
+<Layout page={page} path={guidePath(guide)}>
+  <Band aria-labelledby="hero-title" class="split">
+    <div class="copy hero-copy">
+      <div class="stack">
+        <nav class="breadcrumbs mono" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href={guidesPath}>{guidesIndex.heading}</a><span aria-hidden="true">/</span><span aria-current="page">{guide.crumb}</span></nav>
+        <h1 class="display guide-title" id="hero-title">{guide.heading}</h1>
+      </div>
+      <div class="stack">
+        <p class="lead">{guide.intro}</p>
+        <p class="mono byline">By {site.name}<span aria-hidden="true"> · </span>Published <time datetime={guide.published}>{formatDate(guide.published)}</time>{guide.updated !== guide.published && <Fragment><span aria-hidden="true"> · </span>Updated <time datetime={guide.updated}>{formatDate(guide.updated)}</time></Fragment>}</p>
+      </div>
+    </div>
+    <nav class="panel" aria-labelledby="toc-title">
+      <div class="board-card">
+        <p class="mono" id="toc-title">In this guide</p>
+        <ol class="index-list">
+          {sections.map((section, i) => <li><a href={`#${section.slug}`}><span>{section.text}</span><span class="mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></a></li>)}
+        </ol>
+      </div>
+    </nav>
+  </Band>
+  <Hatch />
+
+  <Band as="article" aria-labelledby="hero-title" class="split narrow guide-body">
+    <aside class="panel guide-side" aria-labelledby="about-guide-title">
+      <div class="stack">
+        <p class="tag" id="about-guide-title">About this guide</p>
+        <p class="muted">{guide.note}</p>
+        {service && <a class="textlink" href={servicePath(service)}>{service.name} <Icon name="arrow-right" /></a>}
+      </div>
+    </aside>
+    <div class="copy prose guide-prose" set:html={html}></div>
+  </Band>
+
+  {guide.faqs?.length > 0 && <Fragment><Hatch /><FAQ questions={guide.faqs} title="Questions" anchors={false} /></Fragment>}
+  <Hatch />
+
+  <Band aria-labelledby="more-guides-title">
+    <SectionHead tag={guidesIndex.heading} title="More guides" id="more-guides-title">
+      <a class="textlink" href={guidesPath}>All guides <Icon name="arrow-right" /></a>
+    </SectionHead>
+    <GuideLinks guides={others} />
+  </Band>
+  <Hatch />
+
+  <Band aria-labelledby="guide-services-title">
+    <SectionHead tag="Also from d3tech" title="Services" id="guide-services-title" />
+    <ServiceRows services={site.services} />
+  </Band>
+</Layout>

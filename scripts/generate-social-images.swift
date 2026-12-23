@@ -22,8 +22,12 @@ if CommandLine.arguments.contains("--cards") {
         ("mvp-development", "Web apps and\nMVP development", [[(0, 4), (1, 4), (1, 2), (3, 2), (3, 0), (4, 0)]]),
         ("crm-automation", "CRM and workflow\nautomation", [[(0, 2), (2, 2), (2, 0), (4, 0)], [(2, 2), (2, 4), (4, 4)]]),
         ("case-studies", "Case studies", [[(0, 3)], [(2, 2)], [(4, 1)]]),
-        ("mahemdavad-ahmedabad", "Software development\nfor Mahemdavad and\nAhmedabad", [[(0, 3), (4, 1)]]),
+        ("mahemdavad-ahmedabad", "Web development\nin Mahemdavad and\nAhmedabad", [[(0, 3), (4, 1)]]),
         ("privacy", "Privacy policy", [[(1, 1), (3, 1), (3, 3), (1, 3), (1, 1)]]),
+        ("guides", "Guides", [[(0, 1), (4, 1)], [(0, 2), (3, 2)], [(0, 3), (2, 3)]]),
+        ("guide-website-cost-ahmedabad", "What a business\nwebsite costs in\nAhmedabad", [[(0, 4), (1, 4), (1, 3), (2, 3), (2, 1), (3, 1), (3, 0)]]),
+        ("guide-web-development-companies-ahmedabad", "Web development\ncompanies in\nAhmedabad", [[(0, 0)], [(2, 0)], [(4, 0)], [(1, 2)], [(3, 2)], [(2, 4)]]),
+        ("guide-website-form-to-crm", "Connecting a\nwebsite form\nto a CRM", [[(0, 2), (2, 2), (2, 4)], [(2, 2), (4, 2)]]),
     ]
     let paper = color(0xF3F7FF)
     let yellow = color(0xF4EE50)
@@ -66,7 +70,7 @@ if CommandLine.arguments.contains("--cards") {
             }
         }
     }
-    print("Generated six page-specific social cards.")
+    print("Generated \(cards.count) page-specific social cards.")
 } else {
     for (name,size) in [("logo.png",512),("apple-touch-icon.png",180)] {
         try render(NSSize(width:size,height:size),to:root.appendingPathComponent(name)) { h in
