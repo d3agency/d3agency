@@ -1,4 +1,7 @@
 ---
-const { id, name } = Astro.props;
+const { id, name, href, priority = false } = Astro.props;
+const Tag = href ? 'a' : 'div';
 ---
-<img class="project-image" src={`/work/${id}.jpg`} alt={`${name} website homepage`} width="1240" height="850" loading="lazy" decoding="async">
+<Tag class="shot" href={href} tabindex={href ? '-1' : undefined} aria-hidden={href ? 'true' : undefined}>
+  <img class="project-image" src={`/work/${id}.jpg`} alt={href ? '' : `${name} website homepage`} width="1240" height="850" loading={priority ? undefined : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async">
+</Tag>

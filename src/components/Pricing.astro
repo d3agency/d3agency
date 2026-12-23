@@ -1,17 +1,23 @@
 ---
 import { site, servicePath } from '../data/site.js';
+import Band from './Band.astro';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
 ---
-<section class="section" id="pricing" aria-labelledby="pricing-title">
-  <h2 id="pricing-title">Pricing</h2>
-  <div id="process"><p id="process-title">{site.projectProcess}</p></div>
-  <ul class="pricing">
-    {site.pricing.map(plan => (
-      <li>
-        {plan.service
-          ? <a href={servicePath(site.services.find(service => service.slug === plan.service))}>{plan.name}</a>
-          : <a href="#contact">{plan.name}</a>}
-        <span>{plan.price}</span>
-      </li>
-    ))}
+<Band id="pricing" aria-labelledby="pricing-title">
+  <SectionHead tag="Prices in USD" title="Pricing" id="pricing-title" aside="You get a written estimate before any work starts." />
+  <ul class="plans">
+    {site.pricing.map(plan => {
+      const service = plan.service && site.services.find(s => s.slug === plan.service);
+      const href = service ? servicePath(service) : '#contact';
+      return (
+        <li>
+          <h3 class="plan-name"><a href={href}>{plan.name}</a></h3>
+          <p class="price">{plan.price}</p>
+          <p>{plan.detail}</p>
+          <a class="textlink" href={service ? href : '#book-call'}>{service ? 'What is included' : 'Book a call'}<span class="sr-only">{service ? ` in ${plan.name.toLowerCase()}` : ' about a website or larger project'}</span> <Icon name="arrow-right" /></a>
+        </li>
+      );
+    })}
   </ul>
-</section>
+</Band>

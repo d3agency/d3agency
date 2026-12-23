@@ -1,12 +1,22 @@
 ---
 import { site } from '../data/site.js';
+import Band from './Band.astro';
+import Board from './Board.astro';
 ---
-<section class="intro" aria-labelledby="hero-title">
-  <h1 id="hero-title">{site.headline}</h1>
-  <p>{site.heroIntro}</p>
-  <p class="links">
-    <a href="#book-call">Book a call</a>
-    <a href="#work">See our work</a>
-    <a href={`mailto:${site.email}`}>Email us</a>
-  </p>
-</section>
+<Band aria-labelledby="hero-title" class="split">
+  <div class="copy hero-copy">
+    <div class="stack">
+      <p class="tag">Studio in Gujarat, India</p>
+      <h1 class="display" id="hero-title">{site.headline}</h1>
+    </div>
+    <div class="stack">
+      <p class="lead">{site.heroIntro}</p>
+      <p class="actions">
+        <a class="btn" href="#book-call">Book a call</a>
+        <a class="btn secondary" href="#work">See our work</a>
+        <a class="textlink" href={`mailto:${site.email}`}>Email us</a>
+      </p>
+    </div>
+  </div>
+  <div class="panel"><Board /></div>
+</Band>

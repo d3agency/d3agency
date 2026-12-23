@@ -1,14 +1,10 @@
 ---
-import { site, servicePath } from '../data/site.js';
+import { site } from '../data/site.js';
+import Band from './Band.astro';
+import SectionHead from './SectionHead.astro';
+import ServiceRows from './ServiceRows.astro';
 ---
-<section class="section" id="services" aria-labelledby="services-title">
-  <h2 id="services-title">Services</h2>
-  <ul class="entries">
-    {site.services.map(service => (
-      <li>
-        <h3><a href={servicePath(service)}>{service.name}</a></h3>
-        <p>{service.summary}</p>
-      </li>
-    ))}
-  </ul>
-</section>
+<Band id="services" aria-labelledby="services-title">
+  <SectionHead tag="What we do" title="Services" id="services-title" aside={site.definition} />
+  <ServiceRows services={site.services} />
+</Band>

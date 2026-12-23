@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site.js';
+import Band from './Band.astro';
+import SectionHead from './SectionHead.astro';
+---
+<Band id="process" aria-labelledby="process-title">
+  <SectionHead tag="How we work" title="From first call to a written proposal" id="process-title" aside={site.projectProcess} />
+  <ol class="steps">
+    {site.callSteps.map((step, i) => (
+      <li>
+        <span class="step-bar" aria-hidden="true"></span>
+        <span class="mono">Step {String(i + 1).padStart(2, '0')} of {String(site.callSteps.length).padStart(2, '0')}</span>
+        <h3>{step.title}</h3>
+        <p>{step.detail}</p>
+      </li>
+    ))}
+  </ol>
+</Band>

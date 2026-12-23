@@ -1,0 +1,23 @@
+---
+import { servicePath } from '../data/site.js';
+import { planFor } from '../lib/seo.js';
+import Icon from './Icon.astro';
+
+const { services, heading = 'h3' } = Astro.props;
+const H = heading;
+---
+<ul class="rows">
+  {services.map((service, i) => {
+    const plan = planFor(service);
+    return (
+      <li>
+        <a class="row" href={servicePath(service)}>
+          <span class="num mono">{String(i + 1).padStart(2, '0')}</span>
+          <H class="row-title">{service.name}</H>
+          <span class="row-text">{service.summary}</span>
+          <span class="row-end">{plan && <span class="pill">{plan.price}</span>}<Icon name="arrow-right" /></span>
+        </a>
+      </li>
+    );
+  })}
+</ul>

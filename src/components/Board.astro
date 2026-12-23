@@ -1,0 +1,84 @@
+---
+// The d3 board. Each service is a chess piece making legal moves to d3, the square
+// the studio is named after. Each square it lands on is one step of the project.
+// With `service`, the board shows that one route. Without it, radio buttons pick the
+// route; CSS does the switching, so the board works with JavaScript turned off.
+import { site } from '../data/site.js';
+
+const { service } = Astro.props;
+const services = service ? [service] : site.services;
+const pick = !service;
+
+const size = 50;
+const files = 'abcdefgh';
+const point = (square) => {
+  const file = files.indexOf(square[0]);
+  const rank = Number(square[1]);
+  return [file * size + size / 2, (8 - rank) * size + size / 2];
+};
+// One straight line per move, as in a chess diagram.
+const routePath = ({ squares }) => squares.map((sq, i) => `${i ? 'L' : 'M'}${point(sq).join(' ')}`).join(' ');
+const squares = [];
+for (let rank = 8; rank >= 1; rank--) {
+  for (let file = 0; file < 8; file++) {
+    squares.push({ x: file * size, y: (8 - rank) * size, dark: (file + rank) % 2 === 1, file, rank });
+  }
+}
+const [d3x, d3y] = point('d3').map(v => v - size / 2);
+const moves = (n) => ['one move', 'two moves', 'three moves', 'four moves', 'five moves'][n - 1];
+const listLabel = (s) => `${s.board.label}: the ${s.board.piece.toLowerCase()} goes from ${s.board.squares[0]} to d3 in ${moves(s.board.squares.length - 1)}`;
+---
+<div class:list={['board-card board-root', { static: !pick }]}>
+  {pick && (
+    <fieldset class="board-pick">
+      <legend><span class="mono">What do you need?</span><span class="mono" aria-hidden="true">Pick one</span></legend>
+      <div class="board-options">
+        {services.map((s, i) => (
+          <Fragment>
+            <input type="radio" name="board-project" id={`pick-${s.slug}`} value={s.slug} checked={i === 0} data-label={listLabel(s)}>
+            <label for={`pick-${s.slug}`}>{s.board.label}</label>
+          </Fragment>
+        ))}
+      </div>
+    </fieldset>
+  )}
+
+  <div class="board">
+    <svg viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" focusable="false">
+      {squares.map(sq => <rect x={sq.x} y={sq.y} width={size} height={size} class={sq.dark ? 'sq-d' : 'sq-l'} />)}
+      <rect x={d3x} y={d3y} width={size} height={size} class="d3" />
+      <text x={d3x + 4} y={d3y + 11} class="d3-label">d3</text>
+      {squares.filter(sq => sq.file === 0).map(sq => <text x={sq.x + 4} y={sq.y + 14} class="coord">{sq.rank}</text>)}
+      {squares.filter(sq => sq.rank === 1).map(sq => <text x={sq.x + size - 4} y={sq.y + size - 5} text-anchor="end" class="coord">{files[sq.file]}</text>)}
+      {services.map((s, i) => {
+        const stops = s.board.squares.map(point);
+        const [sx, sy] = stops[0];
+        const [gx, gy] = stops.at(-1);
+        return (
+          <g class:list={['route', `r-${s.slug}`, { first: i === 0 }]}>
+            <path d={routePath(s.board)} pathLength="1" />
+            <g class="stops">
+              <g><circle cx={sx} cy={sy} r="19" class="piece" /><text x={sx} y={sy + 6} text-anchor="middle" class="piece-n">{s.board.letter}</text></g>
+              {stops.slice(1, -1).map(([x, y], n) => (
+                <g><circle cx={x} cy={y} r="14" class="stop" /><text x={x} y={y + 5} text-anchor="middle" class="stop-n">{n + 2}</text></g>
+              ))}
+              <g><circle cx={gx} cy={gy} r="13" class="goal" /><text x={gx} y={gy + 5} text-anchor="middle" class="goal-n">{stops.length}</text></g>
+            </g>
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+
+  <div class="board-steps">
+    {services.map(s => (
+      <ol class={`r-${s.slug}`} aria-label={listLabel(s)}>
+        {s.board.steps.map((step, i) => (
+          <li><span class="sq">{s.board.squares[i]}</span><strong>{step.title}</strong><span class="detail">{step.detail}</span></li>
+        ))}
+      </ol>
+    ))}
+  </div>
+  {pick && <p class="sr-only" aria-live="polite" data-board-status></p>}
+  <p class="board-note">{pick ? site.boardIntro : `The ${service.board.piece.toLowerCase()} starts on ${service.board.squares[0]} with the first call and reaches d3 at launch.`}</p>
+</div>

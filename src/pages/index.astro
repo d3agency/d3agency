@@ -2,15 +2,23 @@
 import { site } from '../data/site.js';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import Hatch from '../components/Hatch.astro';
 import Work from '../components/Work.astro';
 import ServiceList from '../components/ServiceList.astro';
+import Process from '../components/Process.astro';
 import Pricing from '../components/Pricing.astro';
 import FAQ from '../components/FAQ.astro';
 ---
 <Layout page={site} path="/">
   <Hero />
+  <Hatch />
   <Work />
+  <Hatch />
   <ServiceList />
+  <Hatch />
+  <Process />
+  <Hatch />
   <Pricing />
+  <Hatch />
   <FAQ />
 </Layout>

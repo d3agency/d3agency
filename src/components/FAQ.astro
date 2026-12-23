@@ -1,8 +1,17 @@
 ---
 import { site } from '../data/site.js';
+import Band from './Band.astro';
 import FAQList from './FAQList.astro';
+import Icon from './Icon.astro';
+
+const { questions = site.faqs, title = 'A few questions', anchors = true, contactHref = '#contact' } = Astro.props;
 ---
-<section class="section" id="faq" aria-labelledby="faq-title">
-  <h2 id="faq-title">A few questions</h2>
-  <div id="why-d3"><FAQList questions={site.faqs} /></div>
-</section>
+<Band id={anchors ? 'faq' : undefined} aria-labelledby="faq-title" class="split narrow">
+  <div class="copy stack">
+    <p class="tag">FAQ</p>
+    <h2 class="h2" id="faq-title">{title}</h2>
+    <p class="muted">Don't see your question? Ask us directly.</p>
+    <a class="textlink" href={contactHref}>Ask a question <Icon name="arrow-right" /></a>
+  </div>
+  <div class="panel flush" id={anchors ? 'why-d3' : undefined}><FAQList questions={questions} /></div>
+</Band>
