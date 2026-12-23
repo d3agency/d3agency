@@ -1,7 +1,10 @@
 ---
 import { caseStudiesPath, localServices, site, servicePath } from '../../data/site.js';
+import { guides } from '../../data/guides.js';
 import Band from '../../components/Band.astro';
 import Board from '../../components/Board.astro';
+import FAQ from '../../components/FAQ.astro';
+import GuideLinks from '../../components/GuideLinks.astro';
 import Hatch from '../../components/Hatch.astro';
 import Icon from '../../components/Icon.astro';
 import ProjectImage from '../../components/ProjectImage.astro';
@@ -10,6 +13,9 @@ import ServiceRows from '../../components/ServiceRows.astro';
 import Layout from '../../layouts/Layout.astro';
 
 const project = site.projects.find(({ id }) => id === 'mankrruuti');
+const website = site.services.find(({ slug }) => slug === 'website-design');
+const choosing = ['web-development-companies-ahmedabad', 'website-cost-ahmedabad'].map(slug => guides.find(guide => guide.slug === slug));
+const published = site.pricing.filter(plan => plan.service);
 ---
 <Layout page={localServices} path={localServices.path}>
   <Band aria-labelledby="hero-title" class="split">
@@ -19,8 +25,8 @@ const project = site.projects.find(({ id }) => id === 'mankrruuti');
         <h1 class="display" id="hero-title">{localServices.heading}</h1>
       </div>
       <div class="stack">
-        <p class="lead">We build websites, web apps and CRM integrations for businesses in Mahemdavad and Ahmedabad, Gujarat.</p>
-        <p class="actions"><a class="btn" href="#book-call">Book a call about your project</a></p>
+        <p class="lead">{localServices.intro}</p>
+        <p class="actions"><a class="btn" href="#book-call">Book a call about your project</a><a class="btn secondary" href={`${caseStudiesPath}#${project.id}`}>See our Ahmedabad work</a></p>
       </div>
     </div>
     <div class="panel"><Board /></div>
@@ -28,8 +34,23 @@ const project = site.projects.find(({ id }) => id === 'mankrruuti');
   <Hatch />
 
   <Band aria-labelledby="local-services-title">
-    <SectionHead tag="What we do" title="Services" id="local-services-title" />
+    <SectionHead tag="What we do" title="Services" id="local-services-title" aside={site.definition} />
     <ServiceRows services={site.services} />
+  </Band>
+  <Hatch />
+
+  <Band aria-labelledby="local-website-title" class="split even">
+    <div class="copy stack">
+      <p class="tag">Website design</p>
+      <h2 class="h2" id="local-website-title">Websites for Ahmedabad businesses</h2>
+      <p class="muted">{website.intro}</p>
+      <a class="textlink" href={servicePath(website)}>How our website projects work <Icon name="arrow-right" /></a>
+    </div>
+    <div class="panel">
+      <ul class="checks board-card">
+        {website.deliverables.map(item => <li><Icon name="check" /><span>{item}</span></li>)}
+      </ul>
+    </div>
   </Band>
   <Hatch />
 
@@ -44,14 +65,24 @@ const project = site.projects.find(({ id }) => id === 'mankrruuti');
   </Band>
   <Hatch />
 
+  <Band aria-labelledby="choosing-title">
+    <SectionHead tag="Guides" title="Choosing a web developer in Ahmedabad" id="choosing-title" aside="Compare a few firms before you decide. Our shortlist covers ten other Ahmedabad companies, and the cost guide explains how to read a quote." />
+    <GuideLinks guides={choosing} />
+  </Band>
+  <Hatch />
+
   <Band aria-labelledby="estimate-title" class="split even">
     <div class="copy stack">
       <p class="tag">Estimates</p>
       <h2 class="h2" id="estimate-title">What to send for an estimate</h2>
+      <p class="muted">We quote websites after a call. {published.map(plan => `${plan.name}: ${plan.price}.`).join(' ')}</p>
     </div>
     <div class="panel stack">
       <p class="lead">Tell us what you'd like to build and what it needs to connect to. If you already have a website, send us the link. We'll talk through the details and give you a written estimate before work starts.</p>
       <a class="textlink" href="/#pricing">See project pricing <Icon name="arrow-right" /></a>
     </div>
   </Band>
+  <Hatch />
+
+  <FAQ questions={localServices.faqs} title="Questions" anchors={false} />
 </Layout>

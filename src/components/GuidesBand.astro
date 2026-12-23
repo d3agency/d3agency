@@ -1,0 +1,16 @@
+---
+// A band of guide rows with a link to the guides index.
+import { guides as allGuides, guidesPath } from '../data/guides.js';
+import Band from './Band.astro';
+import GuideLinks from './GuideLinks.astro';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+
+const { guides = allGuides, title = 'Guides', tag = 'Read', id = 'guides-title', aside } = Astro.props;
+---
+<Band aria-labelledby={id}>
+  <SectionHead tag={tag} title={title} id={id} aside={aside}>
+    <a class="textlink" href={guidesPath}>All guides <Icon name="arrow-right" /></a>
+  </SectionHead>
+  <GuideLinks guides={guides} />
+</Band>

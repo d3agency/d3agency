@@ -4,7 +4,9 @@ import { planFor } from '../lib/seo.js';
 import Layout from '../layouts/Layout.astro';
 import Band from './Band.astro';
 import Board from './Board.astro';
+import { guides } from '../data/guides.js';
 import FAQ from './FAQ.astro';
+import GuidesBand from './GuidesBand.astro';
 import Hatch from './Hatch.astro';
 import Icon from './Icon.astro';
 import ProjectImage from './ProjectImage.astro';
@@ -13,6 +15,7 @@ import ServiceRows from './ServiceRows.astro';
 
 const { service } = Astro.props;
 const plan = planFor(service);
+const related = guides.filter(guide => guide.service === service.slug);
 ---
 <Layout page={service} service={service} path={servicePath(service)}>
   <Band aria-labelledby="hero-title" class="split">
@@ -63,6 +66,8 @@ const plan = planFor(service);
 
   <FAQ questions={service.faqs} title="Questions" anchors={false} />
   <Hatch />
+
+  {related.length > 0 && <Fragment><GuidesBand guides={related} title="Related guides" tag="Guides" id="related-guides-title" /><Hatch /></Fragment>}
 
   <Band aria-labelledby="other-title">
     <SectionHead tag="Also from d3tech" title="Other services" id="other-title" />

@@ -76,6 +76,8 @@ export const site = {
       faqs: [
         { question: 'Can you redesign an existing website?', answer: 'Yes. Send us the link and tell us what visitors struggle to find or do. We can work out which pages to keep, rewrite or redirect.' },
         { question: 'What should I send for a website quote?', answer: 'Tell us what you offer, what visitors need to do and when you want to launch. If you already have a site, copy or photos, share those too.' },
+        { question: 'Do you design websites for businesses in Ahmedabad?', answer: "Yes. We're a studio in Gujarat and work with businesses in Mahemdavad and Ahmedabad. One of them is Mankrruuti Design Studio, an Ahmedabad interiors studio whose portfolio site we built." },
+        { question: 'How much does a website cost?', answer: "We quote websites after a call and send a written estimate before work starts. The price depends on the pages, whether you need to edit the site yourself and where enquiries should go." },
         { question: 'Can website enquiries go straight into my CRM?', answer: 'Yes, if your CRM supports a connection. We can also set up a confirmation email or let the right person know when a new enquiry comes in.' },
       ],
     },
@@ -161,8 +163,15 @@ export const privacyPath = '/privacy/';
 export const localServices = {
   path: '/software-development-mahemdavad-ahmedabad/',
   areas: ['Mahemdavad', 'Ahmedabad'],
-  heading: 'Software development for Mahemdavad and Ahmedabad',
-  title: 'Software Development in Mahemdavad & Ahmedabad | d3tech',
-  description: 'We build websites, web apps and CRM integrations for businesses in Mahemdavad and Ahmedabad, Gujarat. See our work and ask for an estimate.',
-  socialImage: { name: 'mahemdavad-ahmedabad', alt: 'd3tech. Software development for Mahemdavad and Ahmedabad. A yellow diagonal connects two squares on a cobalt grid.' },
+  heading: 'Web development in Mahemdavad and Ahmedabad',
+  title: 'Web Development & Website Design in Ahmedabad | d3tech',
+  description: 'd3tech is a small studio in Gujarat. We design websites and build web apps and CRM integrations for businesses in Mahemdavad and Ahmedabad.',
+  intro: "We're a small studio in Gujarat. We design and build websites, web apps and CRM integrations for businesses in Mahemdavad and Ahmedabad.",
+  socialImage: { name: 'mahemdavad-ahmedabad', alt: 'd3tech. Web development in Mahemdavad and Ahmedabad. A yellow diagonal connects two squares on a cobalt grid.' },
+  faqs: [
+    { question: 'Do you work with businesses in Ahmedabad?', answer: "Yes. We build websites, web apps and CRM integrations for businesses in Mahemdavad and Ahmedabad. One example is the portfolio site we built for Mankrruuti Design Studio, an interiors studio in Ahmedabad." },
+    { question: 'How much does a website cost?', answer: "We quote websites after a call, once we know what the site needs to do, and send a written estimate before work starts. Our guide to website costs in Ahmedabad lists the prices other studios publish and what to check in a quote." },
+    { question: 'Can you redesign the website we already have?', answer: "Yes. Send us the link and tell us what isn't working. We'll suggest which pages to keep, rewrite or redirect so existing links keep working." },
+    { question: 'Do you only build websites?', answer: 'No. We also build first versions of web apps, such as customer portals and tools for your team, and connect website forms to CRMs.' },
+  ],
 };
