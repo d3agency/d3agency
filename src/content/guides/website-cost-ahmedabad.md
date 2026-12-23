@@ -21,7 +21,7 @@ The same word, "website", covers very different amounts of work. These are the t
 - **Whether you can edit it yourself.** A static site is cheaper to build, but every change goes back to the developer. An admin panel or CMS such as WordPress costs more up front. Web999 and The Digital Business both price static and editable sites as separate packages.
 - **Template or custom design.** Low package prices usually mean a ready-made theme adapted to your brand. A layout designed around your services, photos and customers takes longer.
 - **Who writes the words and supplies the photos.** Quotes often assume you send the text and images. If the studio writes copy, takes photos or sources images, that is extra work and should appear on the quote.
-- **Selling online.** An online shop needs product pages, a cart, payments and order handling. Every studio above prices ecommerce as its own, higher package.
+- **Selling online.** An online shop needs product pages, a cart, payments and order handling. Web999, for example, prices a basic ecommerce store above all of its other website packages.
 - **Where enquiries go.** A form that emails you is simple. Sending enquiries to WhatsApp, a CRM or a booking tool, with confirmations and checks for failed messages, is more work. Our guide to [connecting a website form to a CRM](/guides/website-form-to-crm/) explains what that involves.
 - **Redesigns.** Replacing an existing site means deciding which pages to keep and redirecting old addresses, so pages that already appear in Google keep working.
 - **Who does the work.** A freelancer, a small studio and a large software firm work at different rates. Our [shortlist of web development companies in Ahmedabad](/guides/web-development-companies-ahmedabad/) covers the range.
@@ -50,7 +50,7 @@ A website keeps costing money after launch. These are the usual items, with pric
 | .in domain | The .IN Registry charges registrars ₹500 a year wholesale and says they are "free to set whatever retail prices they wish". OVHcloud, for example, lists .in at ₹616 ex. GST, with renewal at the same price. | [.IN Registry tariff](https://registry.in/tariff), [OVHcloud .in domains](https://www.ovhcloud.com/en-in/domains/tld/in/) |
 | Hosting | Intro prices often need a long prepayment. Hostinger's Single plan shows ₹69 a month ("Today you pay ₹3,312 for 48 months") and "Renews at ₹289/mo for 12 months." | [Hostinger web hosting](https://www.hostinger.com/in/web-hosting) |
 | SSL certificate | Often free. Let's Encrypt describes itself as "a free, automated, and open Certificate Authority", and many hosts include a certificate. | [Let's Encrypt](https://letsencrypt.org/) |
-| Business email | Google Workspace lists Business Starter at ₹270 per user per month, and says the price "does not include tax". | [Google Workspace pricing](https://workspace.google.com/intl/en_in/pricing.html) |
+| Business email | Google Workspace lists its Starter plan at ₹270 per user per month, and says the price "does not include tax". | [Google Workspace pricing](https://workspace.google.com/intl/en_in/pricing.html) |
 | Maintenance | One Ahmedabad agency's guide lists monthly maintenance at ₹1,000 to ₹5,000 and annual packages at ₹8,000 to ₹25,000. | [Web Development Ahmedabad](https://webdevelopmentahmedabad.com/web-design-and-development-packages/) |
 
 To budget for the first year, add the build price, GST, the domain, hosting and email. From the second year, budget for renewals at their renewal price, not the intro price, plus any maintenance you want.
