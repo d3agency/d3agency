@@ -1,34 +1,57 @@
 ---
 import { caseStudiesPath, localServices, site, servicePath } from '../../data/site.js';
+import Band from '../../components/Band.astro';
+import Board from '../../components/Board.astro';
+import Hatch from '../../components/Hatch.astro';
+import Icon from '../../components/Icon.astro';
 import ProjectImage from '../../components/ProjectImage.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ServiceRows from '../../components/ServiceRows.astro';
 import Layout from '../../layouts/Layout.astro';
 
 const project = site.projects.find(({ id }) => id === 'mankrruuti');
 ---
 <Layout page={localServices} path={localServices.path}>
-  <section class="intro">
-    <h1>{localServices.heading}</h1>
-    <p>We build websites, web apps and CRM integrations for businesses in Mahemdavad and Ahmedabad, Gujarat.</p>
-    <p><a href="#book-call">Book a call about your project</a></p>
-  </section>
+  <Band aria-labelledby="hero-title" class="split">
+    <div class="copy hero-copy">
+      <div class="stack">
+        <p class="tag">{localServices.areas.join(' and ')}<span class="sep" aria-hidden="true">/</span><span class="mono">Gujarat</span></p>
+        <h1 class="display" id="hero-title">{localServices.heading}</h1>
+      </div>
+      <div class="stack">
+        <p class="lead">We build websites, web apps and CRM integrations for businesses in Mahemdavad and Ahmedabad, Gujarat.</p>
+        <p class="actions"><a class="btn" href="#book-call">Book a call about your project</a></p>
+      </div>
+    </div>
+    <div class="panel"><Board /></div>
+  </Band>
+  <Hatch />
 
-  <section class="section">
-    <h2>Services</h2>
-    <ul>
-      {site.services.map(service => <li><a href={servicePath(service)}>{service.name}</a></li>)}
-    </ul>
-  </section>
+  <Band aria-labelledby="local-services-title">
+    <SectionHead tag="What we do" title="Services" id="local-services-title" />
+    <ServiceRows services={site.services} />
+  </Band>
+  <Hatch />
 
-  <section class="section">
-    <h2>A website for an Ahmedabad design studio</h2>
-    <p>We built a portfolio for {project.name} so customers can browse its interiors, curtains and made-to-order furniture. The enquiry form opens WhatsApp with their message already filled in.</p>
-    <p><a href={`${caseStudiesPath}#${project.id}`}>Read the {project.name} case study</a></p>
-    <ProjectImage id={project.id} name={project.name} />
-  </section>
+  <Band aria-labelledby="local-work-title" class="split">
+    <div class="copy stack">
+      <p class="tag">Ahmedabad</p>
+      <h2 class="h2" id="local-work-title">A website for an Ahmedabad design studio</h2>
+      <p class="muted">We built a portfolio for {project.name} so customers can browse its interiors, curtains and made-to-order furniture. The enquiry form opens WhatsApp with their message already filled in.</p>
+      <a class="textlink" href={`${caseStudiesPath}#${project.id}`}>Read the {project.name} case study <Icon name="arrow-right" /></a>
+    </div>
+    <div class="panel"><ProjectImage id={project.id} name={project.name} /></div>
+  </Band>
+  <Hatch />
 
-  <section class="section">
-    <h2>What to send for an estimate</h2>
-    <p>Tell us what you'd like to build and what it needs to connect to. If you already have a website, send us the link. We'll talk through the details and give you a written estimate before work starts.</p>
-    <p><a href="/#pricing">See project pricing</a></p>
-  </section>
+  <Band aria-labelledby="estimate-title" class="split even">
+    <div class="copy stack">
+      <p class="tag">Estimates</p>
+      <h2 class="h2" id="estimate-title">What to send for an estimate</h2>
+    </div>
+    <div class="panel stack">
+      <p class="lead">Tell us what you'd like to build and what it needs to connect to. If you already have a website, send us the link. We'll talk through the details and give you a written estimate before work starts.</p>
+      <a class="textlink" href="/#pricing">See project pricing <Icon name="arrow-right" /></a>
+    </div>
+  </Band>
 </Layout>

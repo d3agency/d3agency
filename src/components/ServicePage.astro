@@ -1,40 +1,71 @@
 ---
-import { site, servicePath } from '../data/site.js';
+import { caseStudiesPath, site, servicePath } from '../data/site.js';
 import { planFor } from '../lib/seo.js';
 import Layout from '../layouts/Layout.astro';
-import FAQList from './FAQList.astro';
-import ServiceExamples from './ServiceExamples.astro';
+import Band from './Band.astro';
+import Board from './Board.astro';
+import FAQ from './FAQ.astro';
+import Hatch from './Hatch.astro';
+import Icon from './Icon.astro';
+import ProjectImage from './ProjectImage.astro';
+import SectionHead from './SectionHead.astro';
+import ServiceRows from './ServiceRows.astro';
 
 const { service } = Astro.props;
 const plan = planFor(service);
 ---
 <Layout page={service} service={service} path={servicePath(service)}>
-  <section class="intro" aria-labelledby="hero-title">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{service.name}</span></nav>
-    <h1 id="hero-title">{service.heading}</h1>
-    <p>{service.intro}</p>
-    {plan && <p><strong>{plan.price}</strong></p>}
-    <p><a href="#book-call">Book a call about your project</a></p>
-  </section>
+  <Band aria-labelledby="hero-title" class="split">
+    <div class="copy hero-copy">
+      <div class="stack">
+        <nav class="breadcrumbs mono" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{service.name}</span></nav>
+        <h1 class="display" id="hero-title">{service.heading}</h1>
+      </div>
+      <div class="stack">
+        <p class="lead">{service.intro}</p>
+        {plan && <p class="tag"><strong>{plan.price}</strong><span class="sep" aria-hidden="true">/</span><span class="muted">{plan.name}</span></p>}
+        <p class="actions"><a class="btn" href="#book-call">Book a call about your project</a></p>
+      </div>
+    </div>
+    <div class="panel"><Board service={service} /></div>
+  </Band>
+  <Hatch />
 
-  <section class="section">
-    <h2>What's included</h2>
-    <ul>
-      {service.deliverables.map(item => <li>{item}</li>)}
+  <Band aria-labelledby="included-title" class="split even">
+    <div class="copy stack">
+      <p class="tag">Deliverables</p>
+      <h2 class="h2" id="included-title">What's included</h2>
+      {plan && <p class="muted">{plan.detail}</p>}
+    </div>
+    <div class="panel">
+      <ul class="checks board-card">
+        {service.deliverables.map(item => <li><Icon name="check" /><span>{item}</span></li>)}
+      </ul>
+    </div>
+  </Band>
+  <Hatch />
+
+  <Band aria-labelledby="examples-title">
+    <SectionHead tag="Our work" title="Examples" id="examples-title">
+      <a class="textlink" href={caseStudiesPath}>All case studies <Icon name="arrow-right" /></a>
+    </SectionHead>
+    <ul class="work-grid" data-count={service.work.length}>
+      {service.work.map(project => (
+        <li>
+          <ProjectImage id={project.id} name={project.name} href={`${caseStudiesPath}#${project.id}`} />
+          <h3 class="card-title"><a href={`${caseStudiesPath}#${project.id}`}>{project.name}</a></h3>
+          <p class="muted">{project.detail}</p>
+        </li>
+      ))}
     </ul>
-  </section>
+  </Band>
+  <Hatch />
 
-  <ServiceExamples service={service} />
+  <FAQ questions={service.faqs} title="Questions" anchors={false} />
+  <Hatch />
 
-  <section class="section">
-    <h2>Questions</h2>
-    <FAQList questions={service.faqs} />
-  </section>
-
-  <section class="section">
-    <h2>Other services</h2>
-    <ul>
-      {site.services.filter(other => other !== service).map(other => <li><a href={servicePath(other)}>{other.name}</a></li>)}
-    </ul>
-  </section>
+  <Band aria-labelledby="other-title">
+    <SectionHead tag="Also from d3tech" title="Other services" id="other-title" />
+    <ServiceRows services={site.services.filter(other => other !== service)} />
+  </Band>
 </Layout>

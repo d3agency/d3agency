@@ -1,6 +1,7 @@
 ---
 import { caseStudiesPath } from '../data/site.js';
 import Layout from '../layouts/Layout.astro';
+import Band from '../components/Band.astro';
 
 const page = {
   title: 'Page not found | d3tech',
@@ -8,9 +9,22 @@ const page = {
 };
 ---
 <Layout page={page} path="/404.html" notFound>
-  <section class="intro" aria-labelledby="error-title">
-    <h1 id="error-title">Page not found</h1>
-    <p>The link may be out of date.</p>
-    <p class="links"><a href="/">Go to the homepage</a><a href={caseStudiesPath}>See our work</a></p>
-  </section>
+  <Band aria-labelledby="error-title" class="split">
+    <div class="copy hero-copy">
+      <div class="stack">
+        <p class="tag">Error 404</p>
+        <h1 class="display" id="error-title">Page not found</h1>
+      </div>
+      <div class="stack">
+        <p class="lead">The link may be out of date.</p>
+        <p class="actions"><a class="btn" href="/">Go to the homepage</a><a class="btn secondary" href={caseStudiesPath}>See our work</a></p>
+      </div>
+    </div>
+    <div class="panel lost">
+      <div class="lost-board" aria-hidden="true">
+        {Array.from({ length: 16 }, (_, i) => <span class:list={[{ dark: (Math.floor(i / 4) + i) % 2 === 1, home: i === 9 }]}>{i === 9 ? 'd3' : ''}</span>)}
+      </div>
+      <p class="mono">This page is off the board</p>
+    </div>
+  </Band>
 </Layout>

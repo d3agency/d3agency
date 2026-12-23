@@ -1,5 +1,8 @@
 ---
 import { caseStudiesPath, site, servicePath } from '../../data/site.js';
+import Band from '../../components/Band.astro';
+import Hatch from '../../components/Hatch.astro';
+import Icon from '../../components/Icon.astro';
 import ProjectImage from '../../components/ProjectImage.astro';
 import Layout from '../../layouts/Layout.astro';
 
@@ -10,26 +13,47 @@ const page = {
 };
 ---
 <Layout page={page} path={caseStudiesPath}>
-  <section class="intro">
-    <h1 id="studies-title">Case studies</h1>
-    <ul>
-      {site.projects.map(project => <li><a href={`#${project.id}`}>{project.name}</a></li>)}
-    </ul>
-  </section>
+  <Band aria-labelledby="studies-title" class="split">
+    <div class="copy hero-copy">
+      <div class="stack">
+        <p class="tag">Work</p>
+        <h1 class="display" id="studies-title">Case studies</h1>
+      </div>
+      <p class="lead">What each client needed, what we built and how it works. Each study links to the live project.</p>
+    </div>
+    <div class="panel">
+      <div class="board-card">
+        <p class="mono">{site.projects.length} projects</p>
+        <ul class="index-list">
+          {site.projects.map((project, i) => <li><a href={`#${project.id}`}><span>{project.name}</span><span class="mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></a></li>)}
+        </ul>
+      </div>
+    </div>
+  </Band>
 
-  {site.projects.map(project => (
-    <article class="section" id={project.id} aria-labelledby={`${project.id}-title`}>
-      <h2 id={`${project.id}-title`}>{project.name}</h2>
-      <p>{project.goal}</p>
-      <p>{project.approach}</p>
-      <p><a href={project.url}>Visit {project.name}</a></p>
-      <ProjectImage id={project.id} name={project.name} />
-      <p>Related services</p>
-      <ul>
-        {site.services.filter(service => service.work.some(example => example.id === project.id)).map(service => (
-          <li><a href={servicePath(service)}>{service.name}</a></li>
-        ))}
-      </ul>
-    </article>
+  {site.projects.map((project, i) => (
+    <Fragment>
+      <Hatch />
+      <Band as="article" id={project.id} aria-labelledby={`${project.id}-title`} class="split">
+        <div class="copy stack">
+          <p class="tag">Case study {String(i + 1).padStart(2, '0')}</p>
+          <h2 class="h2" id={`${project.id}-title`}>{project.name}</h2>
+          <div class="prose">
+            <h3>The goal</h3>
+            <p>{project.goal}</p>
+            <h3>What we did</h3>
+            <p>{project.approach}</p>
+          </div>
+          <a class="btn secondary" href={project.url}>Visit {project.name} <Icon name="arrow-up-right" /></a>
+          <p class="mono">Related services</p>
+          <ul class="related">
+            {site.services.filter(service => service.work.some(example => example.id === project.id)).map(service => (
+              <li><a class="textlink" href={servicePath(service)}>{service.name} <Icon name="arrow-right" /></a></li>
+            ))}
+          </ul>
+        </div>
+        <div class="panel"><ProjectImage id={project.id} name={project.name} /></div>
+      </Band>
+    </Fragment>
   ))}
 </Layout>
